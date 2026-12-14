@@ -139,3 +139,20 @@ wykonywane bieżącym generatorem przez `coordinate_source.py impact`.
 
 Kontrakt danych i obrazu: [VALIDATION.md](VALIDATION.md).
 Źródła kątów i ich edycja: [ORIENTATION.md](ORIENTATION.md).
+
+## Sześć historycznych zmian ID GPS
+
+Plany 001031, 001042, 001399, 001098, 001015 i 001041 wskazują w metadanych
+nowe ID z `config/object-id-migration.csv` GPS. Dla archiwalnych migawek
+`MIGRATED_OBJECTS` udostępnia wiersz pod nowym kluczem po sprawdzeniu
+`cave_id`. Obecność obu wersji ID przerywa import. Źródłowy wiersz
+`measurement` w manifeście zachowuje identyfikator z przypiętego CSV.
+Raport wpływu pokazuje zmianę ID w obrębie tego samego obiektu.
+
+Wdróż najpierw obsługę obu wersji w mapie. Po wydaniu GPS pobierz
+i sprawdź nową migawkę według procedury powyżej, porównaj sześć par
+z opublikowaną tabelą, wykonaj `impact`, porównaj TFW i sprawdź pełne QA.
+Przed zatwierdzeniem nowego przypięcia ponownie przejrzyj podstawy wyjątków
+zależne od treści wierszy CSV. Zachowaj stare migawki do odtwarzania.
+Zmiana ID nie rozstrzyga rodzaju północy, małej liczby obserwatorów ani
+uwagi o skali dla 001031. Dotychczasowe warunki zamknięcia pozostają w mocy.

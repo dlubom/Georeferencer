@@ -37,6 +37,25 @@ class GpsKatasterAmbiguousMatchError(GpsKatasterCoordinateError):
     """Raised when several gps-kataster openings match one Georeferencer cave."""
 
 
+# GPS config/object-id-migration.csv. Keep the actual source row for provenance.
+MIGRATED_OBJECTS = {
+    'BYZ-0020': ('BYW-0045', 'C-0444'),
+    'CHZ-0011': ('CHW-0057', 'C-0361'),
+    'KSW-0127': ('KSZ-0118', 'C-0421'),
+    'KSZ-0006': ('KSW-0268', 'C-0054'),
+    'MLZ-0045': ('STR-0047', 'C-0469'),
+    'PL-0019': ('CHW-0058', 'C-0328'),
+}
+
+
+def lookup_id(object_id, cave_id):
+    """Use one current key for both snapshots without modifying either measurement."""
+    current, expected_cave = MIGRATED_OBJECTS.get(object_id, (object_id, None))
+    if expected_cave is not None and cave_id != expected_cave:
+        raise GpsKatasterCoordinateError(f'{object_id}: expected cave {expected_cave}')
+    return current
+
+
 @dataclass(frozen=True)
 class BestMeasurementRow:
     """One `best-measurements` export row."""
@@ -87,10 +106,11 @@ class GpsKatasterIndex:
                         f"katalog {row.object_id}: {key}: wymagany niepusty tekst")
         seen = set()
         for row in sorted(rows, key=lambda r: r.object_id):
-            if not row.object_id or row.object_id in seen:
+            key_id = lookup_id(row.object_id, row.cave_id)
+            if not row.object_id or key_id in seen:
                 raise GpsKatasterCoordinateError(
                     f"katalog {row.object_id}: object_id: wymagany unikalny identyfikator")
-            seen.add(row.object_id)
+            seen.add(key_id)
             for key in ("lat", "lon", "x_1992", "y_1992"):
                 value = getattr(row, key)
                 if key in {"x_1992", "y_1992"} and value == "":
@@ -99,7 +119,7 @@ class GpsKatasterIndex:
         self.rows = [row for row in rows if row.category in {"jaskinia_otwor", "sztolnia"}]
         self.max_ambiguous_distance_m = max_ambiguous_distance_m
         self.min_ambiguous_distance_gap_m = min_ambiguous_distance_gap_m
-        self.by_object_id = {row.object_id: row for row in self.rows}
+        self.by_object_id = {lookup_id(row.object_id, row.cave_id): row for row in self.rows}
         self.by_pig_id = _group_by(self.rows, "pig_id")
         self.by_nr_inwent = _group_by(self.rows, "nr_inwent")
 

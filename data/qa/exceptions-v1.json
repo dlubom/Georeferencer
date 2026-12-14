@@ -1878,7 +1878,7 @@
       ]
     },
     {
-      "basis_sha256": "99d9c525fcbd27dbf0836b74e63c53e1a5dc67f9026ebcea93b795a814a458ce",
+      "basis_sha256": "5e203e454e5eefdd839a0f8e39c6536e819c39d76d0561f2055f15eeaf2e2999",
       "close_when": "Udokumentowanie rodzaju północy i pomiaru w tym planie oraz jawna decyzja orientacji.",
       "evidence": {
         "angle_origin": "unknown",
@@ -2153,7 +2153,7 @@
       ]
     },
     {
-      "basis_sha256": "63bf225bf83db2f6f64245baa5c0d21e8132bc3482b41dc1a9edf6bf8a0a7617",
+      "basis_sha256": "23d63cb6513d78242aecf20ea4da8b02c88da2ecd86135b3ad7f0995c6f5dd2a",
       "close_when": "Udokumentowanie rodzaju północy i pomiaru w tym planie oraz jawna decyzja orientacji.",
       "evidence": {
         "angle_origin": "unknown",
@@ -2177,11 +2177,11 @@
       ]
     },
     {
-      "basis_sha256": "c011f4c5c83f49cffebc2131477800961434c96c2027bf3c03944f63c8d0ec48",
+      "basis_sha256": "bf7817c6f07de5c59b468b96b6d49eca71eb13131ebcf0ad57f2c27a2e065984",
       "close_when": "Ręczne porównanie konkretnej uwagi z aktualnym obrazem, otworem i georeferencją oraz zapis rozstrzygnięcia ze źródłem.",
       "evidence": {
         "basis": "Historyczna uwaga ekipy; aktualna czytelność obrazu jest kontrolowana T03. Interpretacja symbolu/skali/siatki wymaga ręcznego porównania.",
-        "current_object_id": "BYZ-0020",
+        "current_object_id": "BYW-0045",
         "input_status": "valid",
         "name": "Jaskinia w Cycku",
         "note": "Jaskinia w Cycku - zrobiona (skala na podziałce inna niż na siatce)",
@@ -2530,7 +2530,7 @@
       ]
     },
     {
-      "basis_sha256": "faa5750559add4c47edb82fd5c40d7af876ff2c7e6a7999c6600faaa4a63427c",
+      "basis_sha256": "909c800e2aeb2c1d0201d80900008c93e2c32504e2c3201dfcb1f734d03b903c",
       "close_when": "Co najmniej 3 niezależne ważne pomiary albo udokumentowana ręczna interpretacja strzałki i decyzja orientacji.",
       "evidence": {
         "invalid_submission_ids": [],
@@ -2557,7 +2557,7 @@
       ]
     },
     {
-      "basis_sha256": "fce10e5bd7b20a470f0619b6fc8de50731840ff8090cca3475729a21e999c7c5",
+      "basis_sha256": "f896aacaefeb303ab41b5fb06fdd8d392435edaa5143ca8a84d50ec194d4ade2",
       "close_when": "Udokumentowanie rodzaju północy i pomiaru w tym planie oraz jawna decyzja orientacji.",
       "evidence": {
         "angle_origin": "unknown",
@@ -2581,7 +2581,7 @@
       ]
     },
     {
-      "basis_sha256": "f825adf3bb2299999b61567b91c989dd75c14a7da5248d9232c48abdb66e90d9",
+      "basis_sha256": "3371932215d0d1e05550f34857255e0ed8cdda43a180bab7472714e7483bf948",
       "close_when": "Co najmniej 3 niezależne ważne pomiary albo udokumentowana ręczna interpretacja strzałki i decyzja orientacji.",
       "evidence": {
         "invalid_submission_ids": [],
@@ -2608,7 +2608,7 @@
       ]
     },
     {
-      "basis_sha256": "01da958b49fbf0a15876a6bbc98b5d404bcf787af6039efe556f1421fbb98223",
+      "basis_sha256": "0a1645e4d2a4b8dc35151da5c78ad2c5fc6580573dc2e4396a66869f1bb5367a",
       "close_when": "Udokumentowanie rodzaju północy i pomiaru w tym planie oraz jawna decyzja orientacji.",
       "evidence": {
         "angle_origin": "unknown",
@@ -4896,7 +4896,7 @@
       ]
     },
     {
-      "basis_sha256": "5fce092e4f2c32cb365a13378dd436e209797d650e5b04f6a4832b813f3a4c6f",
+      "basis_sha256": "53b9b0c71599f22f585cafe77e14ff4996b6b9bc3257f881a0c5ca837c7d5e08",
       "close_when": "Udokumentowanie rodzaju północy i pomiaru w tym planie oraz jawna decyzja orientacji.",
       "evidence": {
         "angle_origin": "unknown",
@@ -15586,7 +15586,7 @@
       ]
     },
     {
-      "basis_sha256": "be28a16944b7a38a9fe9977ca68abec5c5b4fab30f02f7c681a6fd7757a2469b",
+      "basis_sha256": "038404834a8d970dbaeb7de62f6d92c1fe3d213dc9e5e53f0ebf04e803ceb74e",
       "close_when": "Co najmniej 3 niezależne ważne pomiary albo udokumentowana ręczna interpretacja strzałki i decyzja orientacji.",
       "evidence": {
         "invalid_submission_ids": [],
@@ -15613,7 +15613,7 @@
       ]
     },
     {
-      "basis_sha256": "91e5938bb93bd56e0d3ebdf6f181db2a76a061524c9d70514fa482e57571d023",
+      "basis_sha256": "824a55f9774f01b32673013898dc5f8fcb84b28f21a54c9e0fbb06083647fbb0",
       "close_when": "Udokumentowanie rodzaju północy i pomiaru w tym planie oraz jawna decyzja orientacji.",
       "evidence": {
         "angle_origin": "unknown",

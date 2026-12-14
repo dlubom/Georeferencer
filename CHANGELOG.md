@@ -1,5 +1,10 @@
 # Changelog
 
+## Niewydane
+
+- Sześć planów wskazuje nowe identyfikatory GPS. Generator i raport wpływu
+  zachowują zgodność z przypiętym CSV v2.1.3 i pochodzenie pomiarów.
+
 ## v0.7.11 — Plan Jaskini Cynamonowej (2026-11-17)
 
 - Dodano rzut poziomy Jaskini Cynamonowej (`cynamonowa-jaskinie-101`), rysunek
