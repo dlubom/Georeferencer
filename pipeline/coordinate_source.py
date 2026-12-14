@@ -10,6 +10,8 @@ import sys
 from pathlib import Path
 from urllib.request import urlopen
 
+from gps_kataster_coordinates import lookup_id
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MANIFEST = ROOT / "data/coordinate-source/source.json"
 
@@ -71,7 +73,7 @@ def read_rows(path):
     rows = {}
     with Path(path).open(encoding="utf-8-sig", newline="") as stream:
         for row in csv.DictReader(stream):
-            object_id = row["object_id"]
+            object_id = lookup_id(row["object_id"], row.get("cave_id"))
             if not object_id or object_id in rows:
                 raise ValueError(f"Brak lub powtórzony object_id={object_id}")
             rows[object_id] = row

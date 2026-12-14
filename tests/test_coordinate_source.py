@@ -80,6 +80,52 @@ class CoordinateSourceTest(unittest.TestCase):
         self.assertFalse(report["changes"][0]["position_changed"])
         self.assertEqual(report["affected_plans"], ["001"])
 
+    def test_retired_ids_keep_measurement_and_report_id_only_changes(self):
+        from gps_kataster_coordinates import load_best_measurements
+        pairs = {
+            'BYZ-0020': ('BYW-0045', '001031'),
+            'CHZ-0011': ('CHW-0057', '001042'),
+            'KSW-0127': ('KSZ-0118', '001399'),
+            'KSZ-0006': ('KSW-0268', '001098'),
+            'MLZ-0045': ('STR-0047', '001015'),
+            'PL-0019': ('CHW-0058', '001041'),
+        }
+        original = ROOT / 'data/coordinate-source/best-measurements-v2.1.3.csv'
+        before = source.read_rows(original)
+        index = load_best_measurements(original)
+        plans = []
+        for old, (new, pid) in pairs.items():
+            self.assertEqual(index.by_object_id[new].object_id, old)
+            self.assertEqual(before[new]['object_id'], old)
+            plans.append({'object_id': new, 'dir_id': pid})
+        with self.csv.open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=next(iter(before.values())).keys())
+            writer.writeheader()
+            for key, row in before.items():
+                writer.writerow(dict(row, object_id=key))
+        after = source.read_rows(self.csv)
+        updated = load_best_measurements(self.csv)
+        report = source.compare(before, after, plans)
+        self.assertEqual(report['affected_plans'], sorted(pid for new, pid in pairs.values()))
+        self.assertEqual(len(report['changes']), 6)
+        for change in report['changes']:
+            self.assertEqual(list(change['fields']), ['object_id'])
+            self.assertFalse(change['position_changed'])
+            key = change['object_id']
+            self.assertEqual(updated.by_object_id[key].object_id, key)
+            self.assertEqual(updated.by_object_id[key].lat, index.by_object_id[key].lat)
+            self.assertEqual(updated.by_object_id[key].lon, index.by_object_id[key].lon)
+        with self.csv.open('a', newline='') as stream:
+            csv.DictWriter(stream, fieldnames=next(iter(before.values())).keys()).writerow(before['BYW-0045'])
+        for loader in (source.read_rows, load_best_measurements):
+            with self.assertRaises(ValueError):
+                loader(self.csv)
+
+    def test_wrong_cave_blocks_alias(self):
+        self.csv.write_text('object_id,cave_id\nBYZ-0020,C-9999\n')
+        with self.assertRaisesRegex(ValueError, 'C-0444'):
+            source.read_rows(self.csv)
+
     def test_duplicate_object_is_not_silently_lost_in_impact(self):
         self.csv.write_text("object_id,lat,lon\nO1,49,19\nO1,50,20\n")
         with self.assertRaisesRegex(ValueError, "O1"):
