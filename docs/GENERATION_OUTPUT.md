@@ -18,7 +18,7 @@ Referencyjne uruchomienie lokalne i CI używa tego samego pinu środowiska:
 ./scripts/build report --run-dir /build/geotiff/current --require-results
 # Próba wydania, bez komunikacji z GitHub:
 ./scripts/build package --mode manual --run-dir /build/geotiff/current \
-  --reports-dir /build/release-qa --archive /build/geotiff-tatry-local.zip
+  --reports-dir /build/release-qa --wgs84 --archive /build/geotiff-tatry-local.zip
 ```
 
 Wrapper montuje checkout readonly w `/workspace`, a ignorowane `build/` w
@@ -28,6 +28,25 @@ wyniki w `build/geotiff`, raporty w `build/qa`. Wymagane są zależności z
 `gdal_translate -a_gt`; odbiór odbywa się w przypiętym środowisku
 `./scripts/check`: GDAL 3.12.4, Linux/amd64. Jawny CSV, jeśli podany, musi
 być zgodny z pinem T02; `--gps-kataster-strict` pozostaje opcją zgodności.
+
+## Osobny eksport WGS84
+
+Opcja `package --wgs84` tworzy drugie archiwum obok wskazanego ZIP-a,
+np. `geotiff-tatry-local-wgs84.zip`. Workflow wydania włącza ją dla tagu
+i ręcznego uruchomienia. Bez tej opcji powstaje tylko ZIP EPSG:2180.
+
+Po odbiorze ZIP-a EPSG:2180 skrypt czyta z niego każdy zadeklarowany TIFF
+i sprawdza jego SHA-256. `gdalwarp` przelicza raster na siatkę z północą
+u góry, w stopniach długości i szerokości geograficznej. Rozdzielczość
+wynika ze skali w środku planu. Metoda najbliższego sąsiada zachowuje
+dwukolorową paletę, ale po obrocie mogą zmienić się wymiary i piksele.
+`gdalinfo -checksum` odczytuje raster, sprawdzane są CRS, wymiary i transformacja.
+
+Archiwum zawiera TIFF-y w korzeniu i odrębny `manifest.json` z identyfikatorem
+przebiegu, SHA-256 paczki źródłowej, mapowaniem planów, hashami obu rastrów
+i geometrią WGS84. Metryczne TFW i computed.json pozostają w paczce EPSG:2180.
+Przed publikacją oba archiwa przechodzą kontrolny odczyt. Polecenie
+`scripts/build accept` dotyczy tylko paczki źródłowej t11.
 
 ## Układ i publikacja
 

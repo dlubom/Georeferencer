@@ -29,7 +29,10 @@ class ReleaseWorkflowTest(unittest.TestCase):
         self.assertIn('manual', steps[gate]['env']['RELEASE_MODE'])
         self.assertIn('tag', steps[gate]['env']['RELEASE_MODE'])
         self.assertEqual(steps[publish]['with']['fail_on_unmatched_files'], 'true')
-        self.assertTrue(steps[publish]['with']['files'].endswith('.zip'))
+        self.assertIn('--wgs84', steps[gate]['run'])
+        self.assertEqual(steps[publish]['with']['files'].splitlines(), [
+            'build/geotiff-tatry-${{ env.RELEASE_TAG }}.zip',
+            'build/geotiff-tatry-${{ env.RELEASE_TAG }}-wgs84.zip'])
         self.assertFalse(any('data/caves/*' in s.get('run', '') for s in steps))
 
     def test_generation_has_full_history_read_permissions_and_no_bot_push(self):
@@ -59,6 +62,9 @@ class ReleaseWorkflowTest(unittest.TestCase):
             (root / 'build').mkdir(mode=0o755)
             archive = root / 'build/geotiff-tatry-v1.2.3.zip'
             archive.write_bytes(bytes(range(256)) * 5)
+            geographic = root / 'build/geotiff-tatry-v1.2.3-wgs84.zip'
+            geographic.write_bytes(b'WGS84')
+            geographic.chmod(0o600)
             archive.chmod(0o600)  # mkstemp w kontenerze root, odbiorca hostowy ma inne UID
             before = hashlib.sha256(archive.read_bytes()).hexdigest()
 
@@ -89,6 +95,7 @@ class ReleaseWorkflowTest(unittest.TestCase):
             result = subprocess.run(['sh', '-eu', '-c', command],
                 cwd=root, env=environment, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(geographic.stat().st_mode & 0o777, 0o644)
             received = read_as_publisher()
             self.assertEqual(received.returncode, 0, received.stderr)
             self.assertEqual(bytes.fromhex(received.stdout), archive.read_bytes())

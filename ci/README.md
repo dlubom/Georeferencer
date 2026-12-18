@@ -53,13 +53,13 @@ T01 dodaje osobny aktywny ruleset dla `refs/heads/main`, wymagający tego checka
 ./scripts/build generate --changed
 ./scripts/build report --run-dir /build/geotiff/current --require-results
 ./scripts/build package --mode manual --run-dir /build/geotiff/current \
-  --reports-dir /build/release-qa --archive /build/geotiff-tatry-local.zip
+  --reports-dir /build/release-qa --wgs84 --archive /build/geotiff-tatry-local.zip
 ```
 
 Kontener używa tego samego digestu i locka co testy, bez instalacji apt/pip
 w workflow, bez sieci podczas pracy. Checkout jest readonly; `build/` stanowi
-osobny zapisywalny mount `/build`. Polecenie package tworzy lokalny ZIP,
-nie publikuje wydania. Kontrakt manifestu/cache i obu bramek publikacji opisuje
+osobny zapisywalny mount `/build`. Polecenie `package --wgs84` tworzy lokalnie obie paczki
+bez publikacji wydania. Kontrakt manifestu/cache i obu bramek publikacji opisuje
 [GENERATION_OUTPUT.md](../docs/GENERATION_OUTPUT.md).
 
 Generacja działa dla każdego PR-a i pusha na main, bez filtrów ścieżek,
@@ -76,7 +76,7 @@ a dowody podają osobno ich liczby. Odbiór bieżącej geometrii pozostaje w kon
 
 
 ZIP z `mkstemp` powstaje w kontenerze root z trybem 0600. Po udanej
-bramce QA/ZIP workflow przyznaje odczyt gotowej paczki użytkownikowi
+bramce QA/ZIP workflow przyznaje odczyt obu paczek (EPSG:2180 i EPSG:4326) użytkownikowi
 runnera przez `sudo chmod a+r`, przed hostową akcją publikującą. Bajty
 archiwum pozostają niezmienione. Publikująca akcja ma jawne
 `overwrite_files: false`; istniejący asset nie jest zastępowany.

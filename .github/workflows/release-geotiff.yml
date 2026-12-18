@@ -40,7 +40,7 @@ jobs:
         run: |
           ./scripts/build package --mode "$RELEASE_MODE" \
             --run-dir /build/geotiff/current --reports-dir /build/release-qa \
-            --archive "/build/geotiff-tatry-${RELEASE_TAG}.zip"
+            --wgs84 --archive "/build/geotiff-tatry-${RELEASE_TAG}.zip"
       - name: Udostępnij raport odbioru
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -49,12 +49,14 @@ jobs:
           path: build/release-qa
           if-no-files-found: error
       - name: Udostępnij odebraną paczkę do odczytu na runnerze
-        run: sudo chmod a+r -- "build/geotiff-tatry-${RELEASE_TAG}.zip"
-      - name: Opublikuj wyłącznie paczkę po wspólnej bramce
+        run: sudo chmod a+r -- "build/geotiff-tatry-${RELEASE_TAG}.zip" "build/geotiff-tatry-${RELEASE_TAG}-wgs84.zip"
+      - name: Opublikuj obie paczki po wspólnej bramce
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           tag_name: ${{ env.RELEASE_TAG }}
-          files: build/geotiff-tatry-${{ env.RELEASE_TAG }}.zip
+          files: |-
+            build/geotiff-tatry-${{ env.RELEASE_TAG }}.zip
+            build/geotiff-tatry-${{ env.RELEASE_TAG }}-wgs84.zip
           fail_on_unmatched_files: true
           overwrite_files: false
           generate_release_notes: true

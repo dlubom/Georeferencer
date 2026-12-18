@@ -1,11 +1,15 @@
 """Ta sama bramka T09 dla tagu i ręcznego wydania; bez publikacji."""
 import copy
+import hashlib
 import importlib.util
 import json
+import subprocess
 import unittest
 import zipfile
 from pathlib import Path
 from unittest.mock import patch
+
+from pyproj import CRS
 
 import test_qa as qa_fixture
 
@@ -30,6 +34,35 @@ class PackageTest(qa_fixture._QaFixture):
     def pack(self, **kwargs):
         return self.package(self.data, self.output / 'current', self.archive, self.reports,
                             qa_kwargs=self.options, **kwargs)
+
+    def test_wgs84_is_separate_and_covers_the_entrance(self):
+        self.pack(wgs84=True)
+        with zipfile.ZipFile(self.archive) as original:
+            plan = json.loads(original.read('manifest.json'))['plans'][0]
+            self.assertEqual(plan['acceptance']['crs'], 'EPSG:2180')
+        with zipfile.ZipFile(self.output / 'package-wgs84.zip') as archive:
+            metadata = json.loads(archive.read('manifest.json'))
+            self.assertEqual(metadata['source_archive_sha256'], hashlib.sha256(self.archive.read_bytes()).hexdigest())
+            name = '001131_T.X-01.02_Plan_syntetyczny.tif'
+            self.assertCountEqual(archive.namelist(), ['manifest.json', name])
+            image = Path(archive.extract(name, self.output))
+            self.assertEqual(metadata['files'][0]['sha256'], hashlib.sha256(image.read_bytes()).hexdigest())
+        info = json.loads(subprocess.check_output(['gdalinfo', '-json', str(image)]))
+        self.assertEqual(CRS.from_wkt(info['coordinateSystem']['wkt']).to_epsg(), 4326)
+        west, dx, _, north, _, dy = info['geoTransform']
+        lon, lat = (float(plan['measurement'][key]) for key in ('lon', 'lat'))
+        self.assertAlmostEqual((lon - west) / dx, 2, delta=1)
+        self.assertAlmostEqual((lat - north) / dy, 3, delta=1)
+
+    def test_warp_failure_preserves_both_packages(self):
+        geographic = self.output / 'package-wgs84.zip'
+        self.archive.write_bytes(b'old')
+        geographic.write_bytes(b'old geographic')
+        with patch('wgs84.reproject', side_effect=ValueError('warp failed')):
+            with self.assertRaisesRegex(ValueError, 'warp failed'):
+                self.pack(wgs84=True)
+        self.assertEqual(self.archive.read_bytes(), b'old')
+        self.assertEqual(geographic.read_bytes(), b'old geographic')
 
     def test_complete_package_has_exact_manifest_inventory_and_external_qa(self):
         self.pack()

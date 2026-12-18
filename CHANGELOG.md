@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Dodano osobny ZIP z planami GeoTIFF w WGS84 (EPSG:4326) i własnym manifestem. Dotychczasowy eksport EPSG:2180 zachowuje swój format.
+
 ## v0.8.0 — Stałe identyfikatory otworów KOT (2026-12-18)
 
 - Przypięto [KOT v3.0.0](https://github.com/dlubom/gps-kataster-obiektow-tatr/releases/tag/v3.0.0).
