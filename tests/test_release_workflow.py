@@ -1,5 +1,6 @@
 """T10: oba zdarzenia wymagają tej samej bramki przed publikacją."""
 import hashlib
+import json
 import os
 import subprocess
 import sys
@@ -74,6 +75,49 @@ fi
                     failed = subprocess.run(['bash', '-eu', '-c', command], cwd=root, env=env)
                     self.assertNotEqual(failed.returncode, 0)
                     self.assertFalse(output.exists())
+
+    def test_legacy_tag_without_build_wrapper_stops_before_generation(self):
+        workflow = self.workflow('release-geotiff.yml')
+        self.assertIn('v0.8.0', workflow['on']['workflow_dispatch']['inputs']['tag']['description'])
+        steps = workflow['jobs']['release']['steps']
+        check = next(s for s in steps if 'git check-ref-format' in s.get('run', ''))
+        generate = next(s for s in steps if './scripts/build generate' in s.get('run', ''))
+        self.assertLess(steps.index(check), steps.index(generate))
+        with tempfile.TemporaryDirectory() as tmp:
+            result = subprocess.run(['bash', '-e', '-c', 'git() { :; }\n' + check['run']],
+                cwd=tmp, env=dict(os.environ, RELEASE_TAG='v0.6.2'), capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('scripts/build', result.stderr)
+
+    def test_retry_cannot_mix_release_assets_from_different_runs(self):
+        workflow = self.workflow('release-geotiff.yml')
+        job = workflow['jobs']['release']
+        self.assertIn('inputs.tag || github.ref_name', job['concurrency']['group'])
+        steps = job['steps']
+        publish = next(i for i, s in enumerate(steps) if s.get('uses', '').startswith('softprops/'))
+        guard = steps[publish - 1]
+        self.assertNotIn('continue-on-error', guard)
+        self.assertNotIn('if', guard)
+        self.assertEqual(guard['env']['FILES'], steps[publish]['with']['files'])
+        self.assertEqual(guard['shell'], 'bash')
+        self.assertIn('--paginate', guard['run'])
+        self.assertIn('--slurp', guard['run'])
+        names = ['geotiff-tatry-v1.zip', 'geotiff-tatry-v1-wgs84.zip']
+        command = 'gh() { printf "%s\\n" "$PAGES"; return "$STATUS"; }\n' + guard['run']
+        for existing, draft, status, count, ok in [
+                ([], True, 0, 2, True), (['other.txt'], True, 0, 2, True),
+                (names[:1], True, 0, 2, False), (names[1:], True, 0, 2, False),
+                (names[:1], False, 0, 2, False), (names, False, 0, 2, False),
+                ([], True, 1, 2, False), (names[:1], False, 0, 1, True)]:
+            with self.subTest(existing=existing, draft=draft, status=status, count=count):
+                pages = [[{'tag_name': 'v2', 'assets': [{'name': names[0]}]}],
+                         [{'tag_name': 'v1', 'draft': draft, 'assets': [{'name': n} for n in existing]}]]
+                env = dict(os.environ, GITHUB_REPOSITORY='owner/repo', RELEASE_TAG='v1',
+                           PAGES=json.dumps(pages), STATUS=str(status),
+                           FILES='\n'.join('build/' + n for n in names[:count]))
+                result = subprocess.run(['bash', '-eo', 'pipefail', '-c', command],
+                                        env=env, capture_output=True, text=True)
+                self.assertEqual(result.returncode == 0, ok, result.stderr)
 
     def test_generation_has_full_history_read_permissions_and_no_bot_push(self):
         workflow = self.workflow('generate-geotiff.yml')

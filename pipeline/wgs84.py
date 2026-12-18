@@ -33,12 +33,24 @@ def target_grid(accepted):
     return [west, south, east, north], [cols, rows]
 
 
+def white_index(source):
+    """Indeks bieli w palecie GDAL albo w jednobitowym TIFF-ie bez palety."""
+    info = json.loads(subprocess.check_output(['gdalinfo', '-json', str(source)]))
+    band = info['bands'][0]
+    if band['colorInterpretation'] == 'Gray':
+        return 1
+    for index, color in enumerate(band.get('colorTable', {}).get('entries', [])[:2]):
+        if color[:3] == [255, 255, 255]:
+            return index
+    raise ValueError(f'Brak bieli w palecie planu mono: {source}')
+
+
 def reproject(source, target, accepted):
     bounds, size = target_grid(accepted)
-    # Plany mono mają paletę 0 = czerń, 1 = biel. Wypełnij narożniki bielą.
+    white = white_index(source)
     subprocess.run(['gdalwarp', '-q', '-overwrite', '-t_srs', 'EPSG:4326',
                     '-te', *map(str, bounds), '-ts', *map(str, size),
-                    '-r', 'near', '-wo', 'INIT_DEST=1', '-co', 'NBITS=1',
+                    '-r', 'near', '-wo', f'INIT_DEST={white}', '-co', 'NBITS=1',
                     '-co', 'COMPRESS=CCITTFAX4', str(source), str(target)], check=True)
     info = json.loads(subprocess.check_output(['gdalinfo', '-json', '-checksum', str(target)]))
     west, south, east, north = bounds

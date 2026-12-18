@@ -75,8 +75,10 @@ sprawdzają dokładnie część uruchamianą na hoście. Oba zestawy są obowią
 a dowody podają osobno ich liczby. Odbiór bieżącej geometrii pozostaje w kontenerze.
 
 
-Przy ręcznym wydaniu workflow sprawdza `./scripts/build package --help` z wybranego
-tagu. Starsze tagi bez opcji `--wgs84` (np. v0.8.0) zachowują pojedynczy ZIP EPSG:2180.
+Ręczne wydanie wymaga obsługi `./scripts/build generate` i `package` w wybranym tagu.
+Brak skryptu (np. w v0.6.2) zatrzymuje workflow przed generacją. Gdy pomoc
+`./scripts/build package --help` nie zawiera opcji `--wgs84` (np. v0.8.0),
+workflow zachowuje pojedynczy ZIP EPSG:2180.
 Błąd odczytu pomocy lub pakowania przerywa wydanie. Kroki nadania uprawnień
 i publikacji korzystają z tej samej listy plików przekazanej przez bramkę.
 
@@ -85,6 +87,12 @@ bramce QA/ZIP workflow przyznaje odczyt wszystkich wybranych paczek użytkowniko
 runnera przez `sudo chmod a+r`, przed hostową akcją publikującą. Bajty
 archiwum pozostają niezmienione. Publikująca akcja ma jawne
 `overwrite_files: false`; istniejący asset nie jest zastępowany.
+Workflow kolejkuje wydania tego samego tagu. Przed wysłaniem pary sprawdza
+wszystkie strony listy wydań, w tym szkice. Błąd API lub obecność choćby
+jednego z dwóch docelowych plików zatrzymuje publikację. Po przerwanym
+wysyłaniu sprawdź szkic i obie paczki. Ponowienie generuje nowy `run_id`,
+więc nie można uzupełnić starej pary plikiem z nowego przebiegu.
+
 Regresja w przypiętym kontenerze sprawdza rzeczywisty odczyt drugim UID
 przed i po tym kroku, bez zależności od mapowania UID w Docker Desktop.
 

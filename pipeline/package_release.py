@@ -6,6 +6,7 @@ przebiegu; workflow publikuje wyłącznie udany wynik tego polecenia.
 import argparse
 import hashlib
 import json
+import logging
 import os
 import re
 import subprocess
@@ -25,6 +26,18 @@ from release_layout import files_for_release
 
 
 def publish_pair(temporary, archive, geographic_temp, geographic):
+    """Blokada katalogu obejmuje obie podmiany i ewentualne wycofanie."""
+    import fcntl
+
+    directory = os.open(archive.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fcntl.flock(directory, fcntl.LOCK_EX)
+        _replace_pair(temporary, archive, geographic_temp, geographic)
+    finally:
+        os.close(directory)
+
+
+def _replace_pair(temporary, archive, geographic_temp, geographic):
     # Dowiązanie zachowuje poprzednie bajty bez kopiowania całej paczki.
     backup = temporary.with_suffix('.previous.zip')
     previous = geographic.exists()
@@ -43,7 +56,11 @@ def publish_pair(temporary, archive, geographic_temp, geographic):
         else:
             geographic.unlink()
         raise
-    backup.unlink(missing_ok=True)
+    if previous:
+        try:
+            backup.unlink()
+        except OSError as exc:
+            logging.warning('Zapisano oba archiwa, ale nie udało się usunąć kopii %s (%s)', backup, exc)
 
 
 def package_run(data_dir, run_dir, archive, reports_dir, *, mode='tag', qa_kwargs=None, require_clean_code=False, wgs84=False):

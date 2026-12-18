@@ -5,14 +5,97 @@ import importlib.util
 import json
 import os
 import subprocess
+import tempfile
 import unittest
 import zipfile
+from concurrent.futures import ThreadPoolExecutor, wait
 from pathlib import Path
+from threading import Event
 from unittest.mock import patch
 
+from PIL import Image
 from pyproj import CRS
 
 import test_qa as qa_fixture
+import geotiff_output
+import package_release
+import wgs84
+
+
+class PublicationTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.archive = self.root / 'plan.zip'
+        self.geographic = self.root / 'plan-wgs84.zip'
+
+    def pair(self, name):
+        source = self.root / (name + '.zip')
+        target = self.root / (name + '-wgs84.zip')
+        source.write_text(name)
+        target.write_text(name)
+        return source, self.archive, target, self.geographic
+
+    def test_concurrent_publications_keep_one_pair(self):
+        first, second = self.pair('A'), self.pair('B')
+        switched, resume = Event(), Event()
+        replace = os.replace
+
+        def pause_between_replacements(src, dst):
+            replace(src, dst)
+            if src == first[2]:
+                switched.set()
+                self.assertTrue(resume.wait(10))
+
+        with patch('package_release.os.replace', side_effect=pause_between_replacements), \
+                ThreadPoolExecutor(max_workers=2) as pool:
+            a = pool.submit(package_release.publish_pair, *first)
+            self.assertTrue(switched.wait(5))
+            b = pool.submit(package_release.publish_pair, *second)
+            # Bez blokady B kończy obie podmiany przed drugą podmianą A.
+            wait([b], timeout=1)
+            resume.set()
+            a.result(timeout=5)
+            b.result(timeout=5)
+        self.assertEqual(self.archive.read_text(), 'B')
+        self.assertEqual(self.geographic.read_text(), 'B')
+
+    def test_backup_cleanup_failure_warns_after_successful_commit(self):
+        package_release.publish_pair(*self.pair('old'))
+        unlink = Path.unlink
+
+        def fail_backup(path, **kwargs):
+            if path.name == 'new.previous.zip':
+                raise PermissionError('brak uprawnień')
+            unlink(path, **kwargs)
+
+        with patch.object(Path, 'unlink', fail_backup), self.assertLogs(level='WARNING') as logs:
+            package_release.publish_pair(*self.pair('new'))
+        self.assertIn('new.previous.zip', logs.output[0])
+        self.assertEqual(self.archive.read_text(), 'new')
+        self.assertEqual(self.geographic.read_text(), 'new')
+        self.assertEqual((self.root / 'new.previous.zip').read_text(), 'old')
+
+    def test_rotated_corners_are_white_for_both_mono_palettes(self):
+        mono, source, target = (self.root / name for name in ('mono.tif', 'pl.tif', 'geo.tif'))
+        transform = [550000, .07, .07, 160000, .07, -.07]
+        for white in (0, 1):
+            with self.subTest(white=white):
+                image = Image.new('1', (100, 100), 255)
+                image.putpixel((50, 50), 0)
+                image.save(mono, tiffinfo={262: white})  # PhotometricInterpretation
+                geotiff_output.translate_geotiff(mono, source, transform)
+                accepted = geotiff_output.check_geotiff(mono, source, transform)
+                # Samodzielny eksport dużego planu nie może zależeć od limitu Pillow.
+                with patch.object(Image, 'MAX_IMAGE_PIXELS', 10):
+                    wgs84.reproject(source, target, accepted)
+                with Image.open(target) as output:
+                    grey = output.convert('L')
+                    for x in (0, grey.width - 1):
+                        for y in (0, grey.height - 1):
+                            self.assertEqual(grey.getpixel((x, y)), 255)
+                    self.assertGreater(grey.histogram()[0], 0)
 
 
 class PackageTest(qa_fixture._QaFixture):
@@ -21,7 +104,6 @@ class PackageTest(qa_fixture._QaFixture):
         self.meta_path.write_text(self.meta_path.read_text().replace(
             "  name: Plan syntetyczny", "  name: Plan syntetyczny\n  inventory_number: T.X-01.02"))
         self.assertIsNotNone(importlib.util.find_spec('package_release'), 'Brak wspólnej bramki publikacji T10')
-        import package_release
         self.package = package_release.package_run
         self.output = self.data.parent / (self.data.name + '-results')
         self.addCleanup(lambda: __import__('shutil').rmtree(self.output, ignore_errors=True))

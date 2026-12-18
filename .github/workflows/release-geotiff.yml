@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Istniejący tag do wygenerowania release (np. v0.6.2)'
+        description: 'Istniejący tag z obsługą scripts/build generate i package (np. v0.8.0)'
         required: true
         type: string
 
@@ -15,6 +15,9 @@ permissions:
 
 jobs:
   release:
+    concurrency:
+      group: release-geotiff-${{ inputs.tag || github.ref_name }}
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -32,6 +35,10 @@ jobs:
           case "$RELEASE_TAG" in v[0-9]*) ;; *) exit 1 ;; esac
           git check-ref-format "refs/tags/$RELEASE_TAG"
           test "$(git rev-parse HEAD)" = "$(git rev-parse --verify "refs/tags/$RELEASE_TAG^{commit}")"
+          if [[ ! -x ./scripts/build ]]; then
+            echo "Tag $RELEASE_TAG nie zawiera wykonywalnego scripts/build." >&2
+            exit 1
+          fi
       - name: Wygeneruj pełny katalog w przypiętym środowisku
         run: ./scripts/build generate --all
       - name: Wspólna bramka manifestu, aktualności, pełnego QA i ZIP
@@ -72,6 +79,28 @@ jobs:
           while IFS= read -r file; do
             sudo chmod a+r -- "$file"
           done <<< "$FILES"
+      - name: Zablokuj łączenie paczek z różnych przebiegów
+        shell: bash
+        env:
+          FILES: ${{ steps.package.outputs.files }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mapfile -t files <<< "$FILES"
+          if (( ${#files[@]} == 1 )); then exit 0; fi
+          # Lista wydań obejmuje też szkice po przerwanym wysyłaniu.
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
+            python3 -c '
+          import json, os, sys
+          tag = os.environ["RELEASE_TAG"]
+          names = {os.path.basename(path) for path in sys.argv[1:]}
+          releases = (item for page in json.load(sys.stdin) for item in page)
+          for release in releases:
+              if release["tag_name"] != tag:
+                  continue
+              for asset in release["assets"]:
+                  if asset["name"] in names or asset.get("label") in names:
+                      sys.exit(f"Wydanie {tag} zawiera już plik z tej pary. Sprawdź oba archiwa przed ponowieniem.")
+          ' "${files[@]}"
       - name: Opublikuj odebrane paczki po wspólnej bramce
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:

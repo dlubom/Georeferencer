@@ -34,13 +34,15 @@ być zgodny z pinem T02; `--gps-kataster-strict` pozostaje opcją zgodności.
 Opcja `package --wgs84` tworzy drugie archiwum obok wskazanego ZIP-a,
 np. `geotiff-tatry-local-wgs84.zip`. Workflow wydania włącza ją dla tagu
 i ręcznego uruchomienia, o ile CLI wybranego tagu obsługuje tę opcję.
-Przy ręcznym wydaniu starszego tagu bez tej opcji powstaje tylko ZIP EPSG:2180.
+Ręczne wydanie wymaga zgodnych poleceń `scripts/build generate` i `package`.
+Jeśli taki tag nie obsługuje `--wgs84` (np. v0.8.0), powstaje tylko ZIP EPSG:2180.
 
 Po odbiorze ZIP-a EPSG:2180 skrypt czyta z niego każdy zadeklarowany TIFF
 i sprawdza jego SHA-256. `gdalwarp` przelicza raster na siatkę z północą
 u góry, w stopniach długości i szerokości geograficznej. Rozdzielczość
 wynika ze skali w środku planu. Metoda najbliższego sąsiada zachowuje
 dwukolorową paletę, ale po obrocie mogą zmienić się wymiary i piksele.
+Narożniki poza planem otrzymują indeks bieli odczytany ze źródłowego TIFF-a.
 `gdalinfo -checksum` odczytuje raster, sprawdzane są CRS, wymiary i transformacja.
 
 Archiwum zawiera TIFF-y w korzeniu i odrębny `manifest.json` z identyfikatorem
@@ -49,12 +51,17 @@ i geometrią WGS84. Metryczne TFW i computed.json pozostają w paczce EPSG:2180.
 Przed publikacją oba archiwa przechodzą kontrolny odczyt. Polecenie
 `scripts/build accept` dotyczy tylko paczki źródłowej t11.
 
+Przy zapisie pary skrypt blokuje katalog docelowy przez `flock` na czas obu
+podmian i ewentualnego wycofania. Generowanie archiwów może działać równolegle.
 Przy podmianie istniejącego WGS84 skrypt zachowuje jego poprzednią wersję
 przez dowiązanie twarde w tym samym katalogu. Jeśli podmiana EPSG:2180
 zwróci błąd, skrypt przywraca poprzedni WGS84 lub usuwa nowy, gdy poprzedniego
-nie było. Każda podmiana jest atomowa osobno. Awaria procesu między podmianami
+nie było. Po zapisie obu plików błąd usuwania kopii powoduje ostrzeżenie
+ze ścieżką kopii. Każda podmiana jest atomowa osobno. Awaria procesu między podmianami
 może pozostawić niespójną parę. Do sprawdzenia zgodności służy
 `source_archive_sha256` w manifeście WGS84.
+Przed wysłaniem pary na GitHub workflow odrzuca kolizje z plikami wydania
+lub szkicu dla tego samego tagu. Zobacz [procedurę wydania](../ci/README.md).
 
 ## Układ i publikacja
 
