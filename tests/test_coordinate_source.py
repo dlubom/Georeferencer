@@ -88,9 +88,8 @@ class CoordinateSourceTest(unittest.TestCase):
     def test_impact_cli_verifies_both_sources_and_reports_position_separately(self):
         pin = source.read_manifest(source.DEFAULT_MANIFEST)
         rows = source.read_rows(source.verify())
-        document = json.loads((ROOT / "data/baseline/2026-10-24/catalogue.json").read_text())
-        object_id = document["plans"][0]["object_id"]
-        expected_plans = sorted(p["dir_id"] for p in document["plans"] if p["object_id"] == object_id)
+        object_id = "O-0545"
+        expected_plans = ["001349", "001351", "010935"]
         rows[object_id]["lat"] = str(float(rows[object_id]["lat"]) + .001)
         rows[object_id]["measurement_id"] = "new-measurement"
         candidate = self.root / "candidate.csv"
@@ -124,7 +123,7 @@ class CoordinateSourceTest(unittest.TestCase):
         self.assertFalse((ROOT / 'data/caves' / plan_id / 'image.tfw').exists())
         pin = source.read_manifest(source.DEFAULT_MANIFEST)
         rows = source.read_rows(source.verify())
-        rows['MTZ-0017']['lat'] = str(float(rows['MTZ-0017']['lat']) + .001)
+        rows['O-0872']['lat'] = str(float(rows['O-0872']['lat']) + .001)
         candidate = self.root / 'manual-candidate.csv'
         with candidate.open('w', newline='') as stream:
             writer = csv.DictWriter(stream, fieldnames=next(iter(rows.values())).keys())

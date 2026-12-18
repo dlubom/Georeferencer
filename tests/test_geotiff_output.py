@@ -69,7 +69,7 @@ class OutputTest(unittest.TestCase):
         self.assertEqual(plan['dir_id'], '001131')
         self.assertEqual(plan['inputs']['meta.yaml'], before['001131/meta.yaml'])
         self.assertEqual(plan['inputs']['image.tif'], before['001131/image.tif'])
-        self.assertEqual(plan['measurement']['object_id'], 'KSZ-0033')
+        self.assertEqual(plan['measurement']['object_id'], 'O-0514')
         self.assertTrue(plan['measurement']['measurement_id'])
         from coordinate_source import DEFAULT_MANIFEST, read_manifest
         self.assertEqual(manifest['coordinate_source']['release'], read_manifest(DEFAULT_MANIFEST)['release'])

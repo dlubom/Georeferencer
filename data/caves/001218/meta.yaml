@@ -9,7 +9,7 @@ image:
   width: 414
   height: 372
 coordinates:
-  gps_kataster_object_id: BYZ-0021
+  gps_kataster_object_id: O-0080
   lat: '{{ gps_kataster.objects[gps_kataster_object_id].lat }}'
   lon: '{{ gps_kataster.objects[gps_kataster_object_id].lon }}'
 entrance:

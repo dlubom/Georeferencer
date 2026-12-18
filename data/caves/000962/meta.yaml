@@ -9,7 +9,7 @@ image:
   width: 774
   height: 644
 coordinates:
-  gps_kataster_object_id: MTW-0031
+  gps_kataster_object_id: O-0814
   lat: '{{ gps_kataster.objects[gps_kataster_object_id].lat }}'
   lon: '{{ gps_kataster.objects[gps_kataster_object_id].lon }}'
 entrance:

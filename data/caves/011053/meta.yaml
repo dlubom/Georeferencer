@@ -9,7 +9,7 @@ image:
   width: 1892
   height: 1584
 coordinates:
-  gps_kataster_object_id: BIA-0001
+  gps_kataster_object_id: O-0001
   lat: '{{ gps_kataster.objects[gps_kataster_object_id].lat }}'
   lon: '{{ gps_kataster.objects[gps_kataster_object_id].lon }}'
 entrance:

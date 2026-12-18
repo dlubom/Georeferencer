@@ -9,7 +9,7 @@ image:
   width: 816
   height: 1032
 coordinates:
-  gps_kataster_object_id: CHW-0042
+  gps_kataster_object_id: O-0161
   lat: '{{ gps_kataster.objects[gps_kataster_object_id].lat }}'
   lon: '{{ gps_kataster.objects[gps_kataster_object_id].lon }}'
 entrance:

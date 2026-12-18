@@ -9,7 +9,7 @@ image:
   width: 644
   height: 1180
 coordinates:
-  gps_kataster_object_id: KSZ-0010
+  gps_kataster_object_id: O-0491
   lat: '{{ gps_kataster.objects[gps_kataster_object_id].lat }}'
   lon: '{{ gps_kataster.objects[gps_kataster_object_id].lon }}'
 entrance:

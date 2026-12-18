@@ -37,11 +37,16 @@ Zmiany przekazuj przez PR z wymaganą kontrolą `Kontrola projektu`. Workflow
 buduje cały aktualny katalog z cache, przeprowadza QA i udostępnia artefakty
 oraz raporty. Nie zapisuje commitu bota do `main`.
 
-Współrzędne WGS84 nie są już traktowane jako lokalna prawda projektu. Każdy YAML wskazuje konkretny otwór w `gps-kataster-obiektow-tatr`, a release renderuje `lat/lon` z `best-measurements.csv`. Plan może wskazać kategorię `jaskinia_otwor` albo `sztolnia`; pozostałe kategorie mogą być obecne w katalogu. Jeśli automatyczne jednorazowe przypisanie otworu było błędne, popraw tylko `gps_kataster_object_id`. Przypadki z wieloma kandydatami są zebrane w `data/caves/_reports/gps_kataster_manual_review.csv`.
+Każdy plan wskazuje stałe ID otworu `O-xxxx` z [KOT v3.0.0](docs/COORDINATE_SOURCE.md).
+Generator pobiera `lat/lon` z przypiętego `best-measurements.csv` dla obiektu
+kategorii `jaskinia_otwor` albo `sztolnia`. Przy korekcie powiązania zmień
+`coordinates.gps_kataster_object_id` i sprawdź [wyjątki QA](docs/QA.md).
+Dawne ID w `provenance` i [raporcie ręcznego przeglądu](data/caves/_reports/gps_kataster_manual_review.csv)
+dokumentują pierwotny wybór.
 
 ```yaml
 coordinates:
-  gps_kataster_object_id: KSZ-0033
+  gps_kataster_object_id: O-0514
   lat: "{{ gps_kataster.objects[gps_kataster_object_id].lat }}"
   lon: "{{ gps_kataster.objects[gps_kataster_object_id].lon }}"
 ```
@@ -66,7 +71,7 @@ podzbiór do pracy nad wskazanym planem. Dla bezpośredniego Pythona użyj
 ### Release
 
 Tag `v*` i ręczne wydanie z istniejącego tagu używają tego samego przypiętego
-środowiska, źródła gps-kataster **v2.1.3** oraz obowiązkowej bramki manifestu,
+środowiska, źródła gps-kataster **v3.0.0** oraz obowiązkowej bramki manifestu,
 aktualności i pełnego QA T09. ZIP t11-v2 zawiera czytelne TIFF-y w korzeniu,
 `manifest.json` z pełnym mapowaniem oraz `metadane/{plan_id}/{image.tfw,computed.json}`. Próba bez publikacji:
 

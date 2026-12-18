@@ -9,7 +9,7 @@ image:
   width: 7566
   height: 9718
 coordinates:
-  gps_kataster_object_id: KSZ-0064
+  gps_kataster_object_id: O-0545
   notes: Punkt entrance na planie systemu wskazuje podpisany otwór południowy Jaskini Mylnej (0,00; 1098 m n.p.m.). Dawne
     powiązanie KSZ-0009 odnosiło się do zbiorczego rekordu PIG 10935, którego współrzędne również opisują główny otwór Mylnej.
   lat: '{{ gps_kataster.objects[gps_kataster_object_id].lat }}'

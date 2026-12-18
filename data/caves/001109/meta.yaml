@@ -9,7 +9,7 @@ image:
   width: 1598
   height: 1594
 coordinates:
-  gps_kataster_object_id: KSW-0160
+  gps_kataster_object_id: O-0378
   lat: '{{ gps_kataster.objects[gps_kataster_object_id].lat }}'
   lon: '{{ gps_kataster.objects[gps_kataster_object_id].lon }}'
 entrance:

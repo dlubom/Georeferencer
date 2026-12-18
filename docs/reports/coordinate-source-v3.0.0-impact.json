@@ -1,0 +1,120 @@
+{
+  "base_commit": "d57052ee8862c3bd26bc04a242cd2114352a53bd",
+  "before_source": {
+    "schema_version": 1,
+    "repository": "dlubom/gps-kataster-obiektow-tatr",
+    "release": "v2.1.3",
+    "asset": "best-measurements.csv",
+    "sha256": "91ab60c62fbfd726da1ccf5788f3c57753153b3103b09e461365af574cd57264",
+    "snapshot": "best-measurements-v2.1.3.csv"
+  },
+  "after_source": {
+    "schema_version": 1,
+    "repository": "dlubom/gps-kataster-obiektow-tatr",
+    "release": "v3.0.0",
+    "asset": "best-measurements.csv",
+    "sha256": "0ea5b20ec8a41d3a3fd362fd43af2700bcf09e44b88be92d11dbdb86780b79cf",
+    "snapshot": "best-measurements-v3.0.0.csv"
+  },
+  "mapping": {
+    "url": "https://github.com/dlubom/gps-kataster-obiektow-tatr/blob/v3.0.0/config/object-id-migration.csv",
+    "sha256": "9c78be95066ca151e51af6d934f4193f90a524529e1fd3d7dcd80650e096a280",
+    "one_to_one": true,
+    "objects": 1034,
+    "updated_field": "object_id",
+    "other_fields_compared": 39,
+    "changes_after_id_translation": []
+  },
+  "links": {
+    "file": "coordinate-source-v3.0.0-links.csv",
+    "sha256": "2151064b569fcbc44715b431825b33f7ea36a9d1dc5ef8e6938d49e528362694",
+    "plans": 815,
+    "distinct_object_ids": 813,
+    "shared": {
+      "O-0545": [
+        "001349",
+        "001351",
+        "010935"
+      ]
+    }
+  },
+  "environment": {
+    "GDAL": "GDAL 3.12.4 \"Chicoutimi\", released 2026/04/22",
+    "GDAL build": "OGR_ENABLED=YES\nCURL_ENABLED=YES\nCURL_VERSION=8.5.0\nGEOS_ENABLED=YES\nGEOS_VERSION=3.12.1-CAPI-1.18.1\nPROJ_BUILD_VERSION=9.8.1\nPROJ_RUNTIME_VERSION=9.8.1\nCOMPILER=GCC 13.3.0",
+    "PROJ (pyproj)": "9.8.1",
+    "Python": "3.12.3",
+    "architecture": "x86_64",
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.4",
+      "PyYAML": "6.0.3",
+      "certifi": "2026.10.23",
+      "numpy": "2.5.4",
+      "pandas": "3.1.0",
+      "pillow": "13.0.0",
+      "pip": "25.3",
+      "pyarrow": "26.0.0",
+      "pyproj": "3.8.0",
+      "python-dateutil": "3.0.0",
+      "six": "1.17.0",
+      "tzdata": "2026.5"
+    },
+    "system": "Linux"
+  },
+  "geometry": {
+    "generated_per_run": 815,
+    "reused_per_run": 0,
+    "comparison_key": "dir_id",
+    "equal_parameters": 815,
+    "equal_tfw_bytes": 815,
+    "equal_geotiff_bytes": 815,
+    "equal_geotransforms": 815,
+    "equal_crs_epsg_2180": 815,
+    "equal_dimensions": 815,
+    "equal_decoded_pixels_sha256": 815,
+    "equal_computed_json_bytes": 815,
+    "changed_plans": [],
+    "sha256": "46a50b674b649711735d421c3eb36b92049d09338ecc2a6a1d256fcddb3391a2"
+  },
+  "qa": {
+    "before": {
+      "accepted": 1403,
+      "blocking": 0,
+      "origins": {
+        "crowdsourcing": 799,
+        "manual_historical": 13,
+        "manual_t08": 3
+      },
+      "plans": 815,
+      "problems": 1403
+    },
+    "after": {
+      "accepted": 1403,
+      "blocking": 0,
+      "origins": {
+        "crowdsourcing": 799,
+        "manual_historical": 13,
+        "manual_t08": 3
+      },
+      "plans": 815,
+      "problems": 1403
+    },
+    "reverified_bases": 1403,
+    "evidence_changes": {
+      "current_object_id": {
+        "source.review": 54,
+        "entrance.review": 5
+      }
+    },
+    "unchanged_evidence": 1344,
+    "other_changes": [],
+    "review_sha256": "1fe9ff34086b8b41bead444a12586079665ccc7b9fea55c35cc9af1ed4758b26"
+  },
+  "published_v0.7.11": {
+    "archive_sha256": "4817b7c3aefa0e81eafcff4b0d49173691ab7b13637491f66a3f5848b79be823",
+    "equal_tfw_bytes": 815,
+    "001493_F_m": 153032.619405,
+    "differences_by_plan_field": {},
+    "equal_qa_bases_before": 1403
+  }
+}
