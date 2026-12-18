@@ -75,7 +75,8 @@ Wersję KOT, nazwę pliku i jego sumę SHA-256 określa
 Zarówno przy wysłaniu tagu `v*`, jak i przy ręcznym wydaniu z istniejącego tagu
 workflow używa przypiętego środowiska, sprawdza manifest i aktualność wyników
 oraz przeprowadza pełne QA T09.
-Każde nowe wydanie udostępnia dwa osobne archiwa z tymi samymi nazwami planów.
+Ręczne wydanie starszego tagu bez opcji `--wgs84` zachowuje pojedynczy ZIP EPSG:2180.
+Nowe tagi udostępniają dwa osobne archiwa z tymi samymi nazwami planów.
 
 - `geotiff-tatry-<tag>.zip` — oryginalne GeoTIFF-y w EPSG:2180 (PL-1992).
 - `geotiff-tatry-<tag>-wgs84.zip` — GeoTIFF-y w EPSG:4326 (WGS84) z własnym manifestem.

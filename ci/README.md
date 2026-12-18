@@ -75,8 +75,13 @@ sprawdzają dokładnie część uruchamianą na hoście. Oba zestawy są obowią
 a dowody podają osobno ich liczby. Odbiór bieżącej geometrii pozostaje w kontenerze.
 
 
+Przy ręcznym wydaniu workflow sprawdza `./scripts/build package --help` z wybranego
+tagu. Starsze tagi bez opcji `--wgs84` (np. v0.8.0) zachowują pojedynczy ZIP EPSG:2180.
+Błąd odczytu pomocy lub pakowania przerywa wydanie. Kroki nadania uprawnień
+i publikacji korzystają z tej samej listy plików przekazanej przez bramkę.
+
 ZIP z `mkstemp` powstaje w kontenerze root z trybem 0600. Po udanej
-bramce QA/ZIP workflow przyznaje odczyt obu paczek (EPSG:2180 i EPSG:4326) użytkownikowi
+bramce QA/ZIP workflow przyznaje odczyt wszystkich wybranych paczek użytkownikowi
 runnera przez `sudo chmod a+r`, przed hostową akcją publikującą. Bajty
 archiwum pozostają niezmienione. Publikująca akcja ma jawne
 `overwrite_files: false`; istniejący asset nie jest zastępowany.

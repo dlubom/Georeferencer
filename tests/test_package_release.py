@@ -3,6 +3,7 @@ import copy
 import hashlib
 import importlib.util
 import json
+import os
 import subprocess
 import unittest
 import zipfile
@@ -63,6 +64,32 @@ class PackageTest(qa_fixture._QaFixture):
                 self.pack(wgs84=True)
         self.assertEqual(self.archive.read_bytes(), b'old')
         self.assertEqual(geographic.read_bytes(), b'old geographic')
+
+    def test_second_replace_failure_restores_outputs(self):
+        geographic = self.output / 'package-wgs84.zip'
+        replace = os.replace
+
+        def fail_on_source(src, dst):
+            if dst == self.archive:
+                self.assertTrue(zipfile.is_zipfile(geographic))
+                raise OSError('source replace failed')
+            return replace(src, dst)
+
+        for existing in (False, True):
+            with self.subTest(existing=existing):
+                if existing:
+                    self.archive.write_bytes(b'old')
+                    geographic.write_bytes(b'old geographic')
+                with patch('package_release.os.replace', side_effect=fail_on_source):
+                    with self.assertRaisesRegex(OSError, 'source replace failed'):
+                        self.pack(wgs84=True)
+                self.assertFalse(list(self.output.glob('.package-*')))
+                if existing:
+                    self.assertEqual(self.archive.read_bytes(), b'old')
+                    self.assertEqual(geographic.read_bytes(), b'old geographic')
+                else:
+                    self.assertFalse(self.archive.exists())
+                    self.assertFalse(geographic.exists())
 
     def test_complete_package_has_exact_manifest_inventory_and_external_qa(self):
         self.pack()

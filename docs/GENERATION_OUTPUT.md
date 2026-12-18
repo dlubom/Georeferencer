@@ -33,7 +33,8 @@ być zgodny z pinem T02; `--gps-kataster-strict` pozostaje opcją zgodności.
 
 Opcja `package --wgs84` tworzy drugie archiwum obok wskazanego ZIP-a,
 np. `geotiff-tatry-local-wgs84.zip`. Workflow wydania włącza ją dla tagu
-i ręcznego uruchomienia. Bez tej opcji powstaje tylko ZIP EPSG:2180.
+i ręcznego uruchomienia, o ile CLI wybranego tagu obsługuje tę opcję.
+Przy ręcznym wydaniu starszego tagu bez tej opcji powstaje tylko ZIP EPSG:2180.
 
 Po odbiorze ZIP-a EPSG:2180 skrypt czyta z niego każdy zadeklarowany TIFF
 i sprawdza jego SHA-256. `gdalwarp` przelicza raster na siatkę z północą
@@ -47,6 +48,13 @@ przebiegu, SHA-256 paczki źródłowej, mapowaniem planów, hashami obu rastrów
 i geometrią WGS84. Metryczne TFW i computed.json pozostają w paczce EPSG:2180.
 Przed publikacją oba archiwa przechodzą kontrolny odczyt. Polecenie
 `scripts/build accept` dotyczy tylko paczki źródłowej t11.
+
+Przy podmianie istniejącego WGS84 skrypt zachowuje jego poprzednią wersję
+przez dowiązanie twarde w tym samym katalogu. Jeśli podmiana EPSG:2180
+zwróci błąd, skrypt przywraca poprzedni WGS84 lub usuwa nowy, gdy poprzedniego
+nie było. Każda podmiana jest atomowa osobno. Awaria procesu między podmianami
+może pozostawić niespójną parę. Do sprawdzenia zgodności służy
+`source_archive_sha256` w manifeście WGS84.
 
 ## Układ i publikacja
 

@@ -30,10 +30,50 @@ class ReleaseWorkflowTest(unittest.TestCase):
         self.assertIn('tag', steps[gate]['env']['RELEASE_MODE'])
         self.assertEqual(steps[publish]['with']['fail_on_unmatched_files'], 'true')
         self.assertIn('--wgs84', steps[gate]['run'])
-        self.assertEqual(steps[publish]['with']['files'].splitlines(), [
-            'build/geotiff-tatry-${{ env.RELEASE_TAG }}.zip',
-            'build/geotiff-tatry-${{ env.RELEASE_TAG }}-wgs84.zip'])
+        self.assertEqual(steps[gate]['id'], 'package')
+        self.assertEqual(steps[publish]['with']['files'], '${{ steps.package.outputs.files }}')
         self.assertFalse(any('data/caves/*' in s.get('run', '') for s in steps))
+
+    def test_package_selection_for_current_and_legacy_tags(self):
+        steps = self.workflow('release-geotiff.yml')['jobs']['release']['steps']
+        gate = next(step for step in steps if './scripts/build package ' in step.get('run', ''))
+        base = 'build/geotiff-tatry-v0.8.0'
+        for mode, supported in [('manual', False), ('manual', True), ('tag', True)]:
+            with self.subTest(mode=mode, supported=supported), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                script = root / 'scripts/build'
+                script.parent.mkdir()
+                script.write_text(r"""#!/bin/sh
+set -eu
+test "$1" = package
+if [ "$2" = --help ]; then
+    echo "usage: package --mode $OPTION"
+    exit 0
+fi
+printf '%s\n' "$@" > arguments
+if [ -z "$OPTION" ]; then
+    for arg do [ "$arg" != --wgs84 ] || exit 2; done
+fi
+""")
+                # Kontener montuje /tmp z noexec.
+                command = gate['run'].replace('./scripts/build ', 'sh ./scripts/build ')
+                output = root / 'output'
+                env = dict(os.environ, RELEASE_TAG='v0.8.0', RELEASE_MODE=mode,
+                           GITHUB_OUTPUT=str(output), OPTION='--wgs84' if supported else '')
+                subprocess.run(['bash', '-eu', '-c', command], cwd=root, env=env, check=True)
+                args = (root / 'arguments').read_text().splitlines()
+                self.assertEqual(args[args.index('--mode') + 1], mode)
+                self.assertEqual('--wgs84' in args, supported)
+                files = [base + '.zip']
+                if supported:
+                    files.append(base + '-wgs84.zip')
+                self.assertEqual(output.read_text().splitlines(), ['files<<EOF', *files, 'EOF'])
+                if mode == 'manual' and supported:
+                    output.unlink()
+                    script.write_text(script.read_text() + 'exit 1\n')
+                    failed = subprocess.run(['bash', '-eu', '-c', command], cwd=root, env=env)
+                    self.assertNotEqual(failed.returncode, 0)
+                    self.assertFalse(output.exists())
 
     def test_generation_has_full_history_read_permissions_and_no_bot_push(self):
         workflow = self.workflow('generate-geotiff.yml')
@@ -90,9 +130,10 @@ class ReleaseWorkflowTest(unittest.TestCase):
             self.assertNotIn('if', steps[permission])
             self.assertNotIn('continue-on-error', steps[permission])
             # W teście już jesteśmy root; wykonujemy rzeczywisty chmod z workflow.
-            environment = dict(os.environ, RELEASE_TAG='v1.2.3')
+            self.assertEqual(steps[permission]['env']['FILES'], '${{ steps.package.outputs.files }}')
+            environment = dict(os.environ, FILES=f'{archive}\n{geographic}')
             command = 'sudo() { "$@"; }\n' + steps[permission]['run']
-            result = subprocess.run(['sh', '-eu', '-c', command],
+            result = subprocess.run(['bash', '-eu', '-c', command],
                 cwd=root, env=environment, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(geographic.stat().st_mode & 0o777, 0o644)

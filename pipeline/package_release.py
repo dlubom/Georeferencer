@@ -24,6 +24,28 @@ from wgs84 import export_wgs84
 from release_layout import files_for_release
 
 
+def publish_pair(temporary, archive, geographic_temp, geographic):
+    # Dowiązanie zachowuje poprzednie bajty bez kopiowania całej paczki.
+    backup = temporary.with_suffix('.previous.zip')
+    previous = geographic.exists()
+    if previous:
+        os.link(geographic, backup)
+    try:
+        os.replace(geographic_temp, geographic)
+    except OSError:
+        backup.unlink(missing_ok=True)
+        raise
+    try:
+        os.replace(temporary, archive)
+    except OSError:
+        if previous:
+            os.replace(backup, geographic)
+        else:
+            geographic.unlink()
+        raise
+    backup.unlink(missing_ok=True)
+
+
 def package_run(data_dir, run_dir, archive, reports_dir, *, mode='tag', qa_kwargs=None, require_clean_code=False, wgs84=False):
     if mode not in ('tag', 'manual'):
         raise ValueError('Wymagana ścieżka tag albo manual')
@@ -105,8 +127,9 @@ def package_run(data_dir, run_dir, archive, reports_dir, *, mode='tag', qa_kwarg
         if ids != {p['plan_id'] for p in report['plans']} or any(sha256(p) != h for p, h in guarded.items()):
             raise ValueError('Źródła katalogu zmieniły się po QA')
         if geographic:
-            os.replace(geographic_temp, geographic)
-        os.replace(temporary, archive)
+            publish_pair(temporary, archive, geographic_temp, geographic)
+        else:
+            os.replace(temporary, archive)
         return archive
     finally:
         temporary.unlink(missing_ok=True)
