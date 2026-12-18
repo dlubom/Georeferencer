@@ -1,0 +1,816 @@
+dir_id,plan,old_object_id,new_object_id,measurement_id
+000490,Jaskinia Wielka Śnieżna,MLZ-0068,O-0745,m-002
+000491,Jaskinia Wielka Litworowa,MTW-0010,O-0793,m-004
+000760,Smocza Jama,KSW-0065,O-0283,m-002
+000804,Schron w Małym Żlebku,BRA-0003,O-0012,m-002
+000950,Siwiańska Dziura,CHZ-0007,O-0182,m-002
+000951,Schronisko w Małym Żlebku,BRA-0005,O-0014,m-002
+000952,Jasiowy Schron,BRA-0006,O-0015,m-002
+000953,Dziura pod Nosalem,BYW-0026,O-0041,m-002
+000954,Schron z Prowokatorem,BYW-0022,O-0037,m-002
+000955,Jaskinia Jaszczurowska Wyżnia,OLC-0004,O-0927,m-002
+000956,Nyża nad Jaworzyńskim Żlebem,PL-0015,O-0946,m-002
+000957,Grota w Jaworzyńskim Żlebie,PL-0030,O-0961,m-002
+000958,Jaskinia w Jaworzyńskim Żlebie,PL-0014,O-0945,m-002
+000959,Schron w Wielkich Koryciskach,CHZ-0023,O-0198,m-002
+000960,Dziura w Kończystej Turni,MTW-0059,O-0842,m-003
+000962,Dziura w Kończystej Niżnia,MTW-0031,O-0814,m-003
+000969,Dziura Stanikowa Niżnia,STN-0003,O-0992,m-002
+000970,Dziura Stanikowa Wyżnia,STN-0002,O-0991,m-002
+000971,Dziura Niżnia w Kończystej Turni,MTW-0060,O-0843,m-003
+000972,Mała Dziura w Kończystej Turni,MTW-0065,O-0848,m-003
+000975,Koleba za Kończystą,MTW-0021,O-0804,m-003
+000976,Nyża w Kończystej,MTW-0005,O-0788,m-003
+000977,Schron pod Kończystą,MTW-0043,O-0826,m-003
+000978,Okap w Kończystej Turni,MTW-0052,O-0835,m-003
+000979,Dziura w Żlebku,MTW-0035,O-0818,m-003
+000980,Schronisko Dudowe Górne,CHW-0010,O-0129,m-002
+000981,Dziura nad Potokiem,CHW-0023,O-0142,m-002
+000982,Schronik w Kończystej Turni,MTW-0017,O-0800,m-003
+000983,Jaskinia Rybia,CHZ-0025,O-0200,m-002
+000984,Dudowa Studnia,CHW-0006,O-0125,m-002
+000985,Jaskinia pod Baranami,CHW-0013,O-0132,m-002
+000986,Szemrzący Schron,LEJ-0022,O-0620,m-002
+000987,Ciasna Norka,MTW-0024,O-0807,m-003
+000988,Jaskinia Niska,MTW-0063,O-0846,m-003
+000989,Nyża pod Progiem w Kończystej,MTW-0039,O-0822,m-003
+000990,Schronisko Wschodnie w Kończystej,MTW-0062,O-0845,m-003
+000991,Jaskinia Barłogowa,MTW-0048,O-0831,m-002
+000992,Dziura za Smrekiem w Zawiesistej,MTW-0009,O-0792,m-002
+000993,Szczelina Przysłopczańska,MTW-0040,O-0823,m-002
+000994,Tunel w Jatkach,STR-0014,O-1007,m-002
+001010,Okno w Jatkach I,STR-0005,O-0998,m-002
+001011,Okno w Jatkach II,STR-0021,O-1014,m-002
+001012,Jaskinia w Jatkach,STR-0010,O-1003,m-002
+001013,Kominek w Jatkach,STR-0018,O-1011,m-002
+001014,Dziurawa Nisza w Jatkach,STR-0017,O-1010,m-002
+001015,Komora w Jatkach,MLZ-0045,O-0722,m-002
+001016,Nyża przy Jatkach,STR-0019,O-1012,m-002
+001017,Schron za Irgą,STR-0006,O-0999,m-002
+001018,Dziura,DZI-0004,O-0211,m-002
+001019,Dziura Wyżnia,DZI-0005,O-0212,m-002
+001020,Lisia Jama,DZI-0002,O-0209,m-002
+001030,Nisza w Jatkach,STR-0007,O-1000,m-002
+001031,Jaskinia w Cycku,BYZ-0020,O-0079,m-002
+001033,Grota Filipczańska nad Mostkiem,PL-0029,O-0960,m-002
+001034,Filipczańska Szczelina,PL-0046,O-0977,m-002
+001035,Grota Filipczańska Wyżnia,PL-0018,O-0949,m-002
+001036,Jaskinia Filipczańska Niżnia,PL-0001,O-0932,m-002
+001037,Schronisko w Międzyścianach I,CHW-0036,O-0155,m-002
+001038,Schronisko w Międzyścianach II,CHW-0018,O-0137,m-002
+001039,Schronisko w Międzyścianach III,CHW-0031,O-0150,m-002
+001040,Schron w Skale Kmietowicza I,CHW-0041,O-0160,m-002
+001041,Schron w Skale Kmietowicza II,PL-0019,O-0950,m-002
+001042,Wojtkowa Szpara,CHZ-0011,O-0186,m-002
+001043,Schron pod Zbójnicką Turnią,KSW-0143,O-0361,m-002
+001044,Jaskinia w Małym Krakowie,KSW-0130,O-0348,m-002
+001045,Tatowa Szczelina,KSW-0224,O-0442,m-002
+001046,Dziura nad Doliną Strążyską,STR-0012,O-1005,m-002
+001047,Nyża Giewontowa,STR-0015,O-1008,m-002
+001050,Kominek Giewontowy,STR-0009,O-1002,m-002
+001051,Mała Dziura Giewontowa,STR-0008,O-1001,m-002
+001052,Dziura za Głazami,BYZ-0041,O-0100,m-002
+001053,Płaska Nyża,BYZ-0029,O-0088,m-002
+001054,Szczelina w Suchym Żlebie,BYZ-0035,O-0094,m-002
+001055,Nyża z Mostem,BYZ-0034,O-0093,m-002
+001056,Kalacki Tunelik,BYZ-0005,O-0064,m-002
+001057,Mokra Koleba,BYZ-0036,O-0095,m-002
+001058,Frapująca Nyża,BYZ-0025,O-0084,m-002
+001059,Szczelina pod Frapującą Nyżą,BYZ-0028,O-0087,m-002
+001060,Kalacka Nyża I,BYZ-0013,O-0072,m-002
+001061,Kalacka Szczelina,BYZ-0027,O-0086,m-002
+001062,Kalacka Nyża II,BYZ-0007,O-0066,m-002
+001063,Jaskinia Kalacka,BYZ-0031,O-0090,m-002
+001064,Korytarzyk przy Kalackiej,BYZ-0004,O-0063,m-002
+001065,Korytarzyk nad Kalacką,BYZ-0011,O-0070,m-002
+001066,Nyża nad Olczyską I,OLC-0003,O-0926,m-002
+001067,Zbójecka Dziura,CHZ-0012,O-0187,m-002
+001068,Szczelina Chochołowska,CHZ-0017,O-0192,m-002
+001069,Kamienne Mleko,CHZ-0014,O-0189,m-002
+001070,Jaskinia Mała,CHZ-0018,O-0193,m-002
+001071,Jaskinia pod Szczytem,BYW-0019,O-0034,m-002
+001072,Jaskinia Korytarzowa,BYW-0028,O-0043,m-002
+001073,Piwnica,CHZ-0021,O-0196,m-002
+001074,Schron przy Szczelinie,CHZ-0020,O-0195,m-002
+001075,Schronisko Dudowe,CHW-0037,O-0156,m-002
+001076,Dudowy Schron,CHW-0003,O-0122,m-002
+001077,Szczelina Zawaliskowa nad Kufą,LEJ-0014,O-0612,m-002
+001078,Jaskinia Lodowa nad Kufą,LEJ-0012,O-0610,m-002
+001079,Szczelina przy Lodowej nad Kufą,LEJ-0001,O-0599,m-002
+001080,Schron w Opalonem I,CHW-0002,O-0121,m-002
+001081,Schron w Opalonem II,CHW-0015,O-0134,m-002
+001082,Schron pod Kufą Zachodni,CHW-0035,O-0154,m-002
+001083,Szczelina przed Kufą,CHW-0016,O-0135,m-002
+001084,Schron Wschodni pod Kufą,LEJ-0020,O-0618,m-002
+001085,Nisza przy Szemrzącym Schronie I,LEJ-0011,O-0609,m-002
+001086,Nisza przy Szemrzącym Schronie II,LEJ-0009,O-0607,m-002
+001087,Dziurawiec,KSZ-0036,O-0517,m-002
+001088,Jaskinia nad Mostkiem Niżnia,KSZ-0082,O-0563,m-002
+001089,Jaskinia nad Mostkiem Wyżnia,KSZ-0011,O-0492,m-002
+001090,Wielka Nyża,KSZ-0004,O-0486,m-002
+001091,Korytarz do Naciekowej,KSW-0230,O-0448,m-002
+001092,Jaskinia Goryckiego,KSW-0093,O-0311,m-002
+001093,Jaskinia między Żleby,KSW-0133,O-0351,m-002
+001094,Jaskinia Mroźna,KSW-0256,O-0474,m-001
+001095,Jaskinia Zimna,KSW-0090,O-0308,m-002
+001096,Okna Zbójnickie Niżnie,KSW-0169,O-0387,m-002
+001097,Schronisko przy Ścianach,CHW-0001,O-0120,m-002
+001098,Okno Zbójnickie Wyżnie,KSZ-0006,O-0488,m-002
+001099,Schron w Wyżniej Bramie Chochołowskiej,CHW-0032,O-0151,m-002
+001100,Przelot,KSW-0027,O-0245,m-002
+001101,Dziura pod Oknem,KSW-0208,O-0426,m-002
+001102,Jaskinia Balkonowa,KSW-0096,O-0314,m-002
+001103,Jaskinia Naciekowa,KSW-0174,O-0392,m-002
+001104,Jaskinia pod Ostrewką,KSW-0216,O-0434,m-002
+001105,Nyża w Wąwozie Między Ściany,CHW-0012,O-0131,m-002
+001106,Zbójnicka Nyża,KSW-0200,O-0418,m-002
+001107,Jaskinia Trójotworowa,KSW-0129,O-0347,m-002
+001108,Jaskinia Krwawego Nosa,KSW-0144,O-0362,m-002
+001109,Szczelina nad Zimną,KSW-0160,O-0378,m-002
+001110,Schron pod Jaskinią Goryckiego,KSW-0053,O-0271,m-002
+001111,Lejek,KSW-0084,O-0302,m-002
+001112,Szczelina nad Mostkiem,KSZ-0041,O-0522,m-002
+001113,Dziura w Stołach,KSZ-0051,O-0532,m-002
+001114,Wielka Szczelina,KSZ-0088,O-0569,m-002
+001115,Jaskinia Zawaliskowa w Stołach,KSZ-0044,O-0525,m-002
+001116,Otwarty Schron,KSZ-0034,O-0515,m-002
+001117,Korytarz z Różą,KSW-0094,O-0312,m-002
+001118,Dziura pod Kazalnicą,KSZ-0059,O-0540,m-002
+001119,Schron pod Kazalnicą,KSZ-0097,O-0578,m-002
+001120,Dziura w Organach VII,KSW-0198,O-0416,m-002
+001121,Schron przed Sową I,KSZ-0021,O-0502,m-002
+001122,Schron przed Sową II,KSZ-0056,O-0537,m-002
+001123,Schron przed Sową III,KSZ-0012,O-0493,m-002
+001124,Kopalnia Maturka,KSZ-0066,O-0547,m-002
+001125,Szczelina przy Dziurawcu,KSW-0009,O-0227,m-002
+001126,Dziura nad Wapiennikiem,KSZ-0103,O-0584,m-002
+001127,Zimna Szczelina I,KSZ-0089,O-0570,m-002
+001128,Zimna Szczelina II,KSZ-0049,O-0530,m-002
+001129,Zimna Szczelina III,KSZ-0063,O-0544,m-002
+001131,Sowia Jama I,KSZ-0033,O-0514,m-002
+001132,Sowia Jama II,KSZ-0031,O-0512,m-002
+001133,Sowia Jama III,KSZ-0007,O-0489,m-002
+001134,Wiciowy Schron,KSZ-0077,O-0558,m-002
+001135,Szczelina za Okrętem I,KSZ-0065,O-0546,m-002
+001136,Dziurawa Koleba,KSW-0134,O-0352,m-002
+001137,Szczelina za Okrętem II,KSW-0137,O-0355,m-002
+001138,Szczelina za Okrętem III,KSW-0072,O-0290,m-002
+001139,Nisza z Jaworem,KSW-0194,O-0412,m-002
+001140,Komora w Okręcie,KSW-0202,O-0420,m-002
+001141,Szczelina pod Tunelem Pawlikowskiego,KSW-0014,O-0232,m-002
+001142,Szczelina w Osmętnicy,CHW-0038,O-0157,m-002
+001160,Schron ze Świeczką,KSW-0188,O-0406,m-002
+001161,Wąska Szczelina,KSW-0010,O-0228,m-002
+001162,Schron przy Naciekowej,KSW-0008,O-0226,m-002
+001163,Dziura w Organach VI,KSW-0007,O-0225,m-002
+001164,Jaskinia pod Murem,KSZ-0014,O-0495,m-002
+001166,Zamczysko Niżnie,KSW-0209,O-0427,m-002
+001167,Zamczysko Wyżnie,KSW-0031,O-0249,m-002
+001168,Okno w Zamczysku,KSW-0185,O-0403,m-002
+001169,Nyża z Dzięglem,KSW-0111,O-0329,m-002
+001170,Schronisko w Kalwarii,CHW-0022,O-0141,m-002
+001171,Szczelina z Mostkiem,KSW-0066,O-0284,m-002
+001172,Jaskinia Zakopiańska,KSW-0015,O-0233,m-002
+001173,Jaskinia przy Sikawce,KSW-0147,O-0365,m-003
+001174,Żwirowa Dziura Wyżnia,KSW-0166,O-0384,m-002
+001175,Żwirowa Dziura Niżnia,KSW-0048,O-0266,m-002
+001176,Szczelina w Dudzińcu,CHW-0008,O-0127,m-002
+001177,Schronisko przy Jaskini w Dudzińcu,CHW-0009,O-0128,m-002
+001178,Dziura w Organach II,KSW-0037,O-0255,m-002
+001179,Schron pomiędzy Żwirowymi Dziurami,KSW-0034,O-0252,m-002
+001180,Jaskinia w Dudzińcu,CHW-0019,O-0138,m-002
+001181,Dziura w Organach IV,KSW-0225,O-0443,m-002
+001182,Szczelina nad Jaskinią w Dudzińcu,CHW-0021,O-0140,m-002
+001184,Dziura w Organach I,KSW-0042,O-0260,m-002
+001185,Dziura w Organach V,KSW-0032,O-0250,m-002
+001187,Jaskinia Miętusia Wyżnia,MTZ-0016,O-0871,m-003
+001189,Jaskinia Niedźwiedzia Niżnia,MTZ-0025,O-0880,m-002
+001190,Jaskinia Niedźwiedzia Średnia,MTZ-0038,O-0893,m-002
+001191,Jaskinia w Małej Świstówce,MTZ-0004,O-0859,m-002
+001192,Dziura nad Wantulami I,MTZ-0050,O-0905,m-002
+001193,Dziura nad Wantulami II,MTZ-0024,O-0879,m-002
+001194,Dziura nad Wantulami III,MTZ-0062,O-0917,m-002
+001195,Podwójna Szczelina,MTZ-0042,O-0897,m-002
+001196,Szczelina w Wołowym Żlebie,MTZ-0065,O-0920,m-002
+001197,Jaskinia Miętusia,MTZ-0023,O-0878,m-002
+001198,Nyża przy Schodkach,MTW-0051,O-0834,m-002
+001199,Szczelina w Niedźwiedziu,MTW-0006,O-0789,m-002
+001200,Kozia Grota,STR-0004,O-0997,m-002
+001201,Dziura w Szczerbie II,BYZ-0010,O-0069,m-002
+001202,Dziura w Szczerbie I,BYZ-0022,O-0081,m-002
+001203,Jaskinia Śpiących Rycerzy,MLW-0023,O-0647,m-002
+001204,Szczelina w Żlebie Kirkora,STR-0001,O-0994,m-002
+001205,Nyża pod Brzózką,STR-0002,O-0995,m-002
+001206,Nyża w Siodłowej Turni,MLW-0016,O-0640,m-002
+001207,Siwarowa Dziura,MLZ-0052,O-0729,m-002
+001208,Nyża przy Starym Szlaku,MLW-0008,O-0632,m-002
+001209,Nyża nad Siodłem,MLW-0001,O-0625,m-002
+001210,Schron Partyzantów,MLZ-0035,O-0712,m-002
+001211,Tunel pod Siwarową Dziurą,MLZ-0051,O-0728,m-002
+001212,Jaskinia Juhaska,STR-0011,O-1004,m-002
+001213,Jaskinia Błotna,MLZ-0019,O-0697,m-002
+001214,Ruda Nyża,BYZ-0006,O-0065,m-002
+001215,Jaskinia Zawaliskowa w Długim Giewoncie,BYZ-0016,O-0075,m-002
+001216,Nisza przy Zagonie,MLZ-0033,O-0710,m-002
+001217,Szczelina w Giewoncie I,BYZ-0014,O-0073,m-002
+001218,Szczelina w Giewoncie II,BYZ-0021,O-0080,m-002
+001219,Szczelina pod Głazem,BYZ-0037,O-0096,m-002
+001220,Studnia w Giewoncie,BYZ-0018,O-0077,m-002
+001221,Kozi Korytarz,BYZ-0039,O-0098,m-002
+001222,Jaskinia nad Zagonem,MLZ-0067,O-0744,m-002
+001223,Szczelina w Iglicy,MLZ-0071,O-0748,m-002
+001224,Jaskinia pod Iglicą,MLZ-0076,O-0753,m-002
+001225,Jaskinia Goryczkowa,BYZ-0030,O-0089,m-002
+001226,Myślenicka Dziura,BYZ-0003,O-0062,m-002
+001227,Jaskinia Kasprowa Niżnia,BYW-0018,O-0033,m-002
+001228,Jaskinia Bystrej,BYZ-0015,O-0074,m-002
+001229,Jaskinia nad Korytem,MLZ-0072,O-0749,m-002
+001230,Dziura nad Korytem,MLZ-0080,O-0757,m-002
+001231,Jaskinia Dudnica,BYZ-0008,O-0067,m-002
+001232,Tunel Małołącki,MLZ-0038,O-0715,m-002
+001233,Myślenicka Szczelina,BYZ-0012,O-0071,m-002
+001234,Nyża pod Myślenicką Szczeliną,BYZ-0040,O-0099,m-002
+001235,Grota u podnóża Myślenickich Turni,BYZ-0026,O-0085,m-002
+001236,Myślenicka Nyża,BYZ-0017,O-0076,m-002
+001237,Schron z Nietoperzami,BYZ-0023,O-0082,m-002
+001238,Myślenicki Korytarzyk,BYZ-0038,O-0097,m-002
+001239,Jaskinia nad Wyżniem,MLZ-0008,O-0686,m-002
+001240,Szczelina w Myślenickich Turniach Dolna,BYZ-0001,O-0060,m-002
+001241,Szczelina w Myślenickich Turniach Górna,BYZ-0009,O-0068,m-002
+001242,Szczelina nad Wyżniem,MLZ-0047,O-0724,m-002
+001243,Jaskinia Zwolińskiego,BYW-0013,O-0028,m-002
+001244,Szczelina pod Zagonną Turnią,MLZ-0066,O-0743,m-002
+001245,Jaskinia Kasprowa Wyżnia,BYW-0023,O-0038,m-002
+001246,Nyża z Kozicami,MLZ-0020,O-0698,m-002
+001247,Jaskinia Kasprowa Średnia,BYW-0004,O-0019,m-002
+001248,Schron Partyzantów II,MLZ-0016,O-0694,m-002
+001249,Szczelina nad Zagonem,MLZ-0010,O-0688,m-002
+001250,Szczelina w Zawraciku Kasprowym I,BYW-0032,O-0047,m-002
+001251,Kasprowe Schronisko,BYW-0014,O-0029,m-002
+001252,Szczelina w Zawraciku Kasprowym II,BYW-0005,O-0020,m-002
+001253,Jaskinia pod Limbą,BYW-0006,O-0021,m-002
+001254,Jaskinia Śpiących Rycerzy Wyżnia,MLW-0027,O-0651,m-002
+001255,Jaskinia Partyzancka I,BYW-0002,O-0017,m-002
+001256,Dziura nad Jaskinią Śpiących Rycerzy I,MLW-0006,O-0630,m-002
+001257,Szczelina nad Partyzancką,BYW-0011,O-0026,m-002
+001258,Dziura nad Jaskinią Śpiących Rycerzy II,MLW-0010,O-0634,m-002
+001259,Dziura nad Jaskinią Śpiących Rycerzy III,MLW-0022,O-0646,m-002
+001260,Szczelina przy Nyży z Kozicami,MLZ-0056,O-0733,m-002
+001261,Schronisko Jasne w Czubie Jaworzyńskiej,BYW-0034,O-0049,m-002
+001262,Jaskinia w Czubie Jaworzyńskiej,BYW-0008,O-0023,m-002
+001263,Jaskinia Partyzancka II,BYW-0025,O-0040,m-002
+001264,Nyża pod Zawracikiem,BYW-0003,O-0018,m-002
+001267,Dziura pod Kamieniem,BYW-0017,O-0032,m-002
+001268,Nisza w Zawraciku Kasprowym,BYW-0009,O-0024,m-002
+001269,Szczelina w Zawraciku Kasprowym III,BYW-0015,O-0030,m-002
+001270,Szczelina w Zawraciku Kasprowym IV,BYW-0031,O-0046,m-002
+001271,Jaworzyńska Nyża pod Iglicą,BYW-0020,O-0035,m-002
+001273,Schron nad Przełączką,BYW-0036,O-0051,m-002
+001274,Jaskinia Magurska,BYW-0007,O-0022,m-002
+001275,Nyża pod Jaskinią Magurską I,BYW-0012,O-0027,m-002
+001276,Nyża pod Jaskinią Magurską II,BYW-0030,O-0045,m-002
+001277,Nyża pod Jaskinią Magurską III,BYW-0001,O-0016,m-002
+001278,Dziura pod Jaskinią Magurską,BYW-0021,O-0036,m-002
+001279,Nyża pod Jaskinią Magurską IV,BYW-0035,O-0050,m-002
+001282,Dziura w Zawiesistej,CHZ-0001,O-0176,m-002
+001283,Jaskinia Dwuotworowa w Iwanówce,CHW-0040,O-0159,m-002
+001284,Awen Odpękniętych Nacieków,LEJ-0023,O-0621,m-002
+001285,Suchy Biwak,LEJ-0018,O-0616,m-002
+001286,Schronisko pod Dziobem I,CHW-0029,O-0148,m-002
+001287,Jaskinia Mechata,LEJ-0025,O-0623,m-002
+001288,Schronisko pod Dziobem II,CHW-0027,O-0146,m-002
+001289,Jaskinia Lejowa Wyżnia,LEJ-0017,O-0615,m-002
+001290,Schronisko pod Dziobem III,CHW-0033,O-0152,m-002
+001291,Tylkowa Szczelina,LEJ-0016,O-0614,m-002
+001292,Schron za Smrekiem,CHW-0028,O-0147,m-002
+001293,Schron z Płytą,CHW-0026,O-0145,m-002
+001294,Szczelina w Iwanówce,CHW-0005,O-0124,m-002
+001295,Schron Zachodni w Iwanówce,CHW-0014,O-0133,m-002
+001296,Jaskinia pod Głazem,KSZ-0010,O-0491,m-002
+001297,Jaskinia Skośna,KSZ-0079,O-0560,m-002
+001298,Jaskinia w Kosówkach,KSZ-0100,O-0581,m-002
+001299,Jaskinia Bańdzioch Kominiarski,KSZ-0112,O-0593,m-002
+001300,Jaskinia Troista,CHW-0039,O-0158,m-002
+001301,Schron przy Suchym Biwaku,LEJ-0019,O-0617,m-002
+001302,Jaskinia Rura Kominiarska,KSZ-0005,O-0487,m-002
+001303,Szczelina w Smytniej,KSZ-0020,O-0501,m-002
+001306,Schron nad Żlebem,KSZ-0042,O-0523,m-002
+001308,Jaskinia pod Kapliczką,KSZ-0094,O-0575,m-002
+001309,Jaskinia Ślimacza,KSZ-0096,O-0577,m-002
+001310,Jaskinia Smytnia,KSZ-0076,O-0557,m-002
+001311,Jaskinia nad Smytnią,KSZ-0095,O-0576,m-002
+001312,Szczelina przy Zawieszonej Skale I,KSZ-0108,O-0589,m-002
+001313,Szczelina przy Zawieszonej Skale II,KSZ-0016,O-0497,m-002
+001314,Nisza Zachodnia,KSZ-0072,O-0553,m-002
+001315,Nisza Wschodnia,KSZ-0035,O-0516,m-002
+001316,Jaskinia Nowa nad Raptawicką Granią,KSZ-0030,O-0511,m-002
+001317,Dziura pod Nową,KSZ-0032,O-0513,m-002
+001318,Koliba w Smytniej,KSZ-0023,O-0504,m-002
+001319,Schron przy Troistej I,CHW-0024,O-0143,m-002
+001320,Tunel Wiatru,KSZ-0027,O-0508,m-002
+001321,Schron przy Troistej II,CHW-0034,O-0153,m-002
+001322,Jaskinia nad Prożkiem w Żlebie Na Spady,KSZ-0013,O-0494,m-002
+001323,Sarni Schron,KSZ-0050,O-0531,m-002
+001325,Wiśniakowa Jama,KSZ-0053,O-0534,m-002
+001326,Lejowa Szczelina,LEJ-0010,O-0608,m-002
+001327,Schronisko nad Wiśniakową Jamą,KSZ-0043,O-0524,m-002
+001328,Nyża nad Prożkiem w Żlebie Na Spady,KSZ-0022,O-0503,m-002
+001329,Schron w Ścianie pod Szczytem,CHW-0025,O-0144,m-002
+001331,Komórka nad Smytnią,LEJ-0004,O-0602,m-002
+001332,Jaskinia z Mułem,KSZ-0045,O-0526,m-002
+001333,Szczelina pod Skośną,LEJ-0006,O-0604,m-002
+001334,Szczelina w Grani I,LEJ-0026,O-0624,m-002
+001335,Szczelina ze Śniegiem,LEJ-0021,O-0619,m-002
+001336,Korytarzyk w Czarnych Turniach,KSZ-0106,O-0587,m-002
+001337,Nyża przy Perci,KSZ-0099,O-0580,m-002
+001338,Dziurka od Klucza,LEJ-0005,O-0603,m-002
+001339,Nisza nad Jelenią Percią,KSZ-0084,O-0565,m-002
+001340,Nyża nad Bramką,KSZ-0038,O-0519,m-002
+001341,Schronisko nad Bramką,KSZ-0061,O-0542,m-002
+001342,Schronisko przy Jeleniej Perci,KSZ-0087,O-0568,m-002
+001343,Schronisko nad Trawersem w Żeleźniaku I,KSZ-0068,O-0549,m-002
+001344,Schronisko nad Trawersem w Żeleźniaku II,KSZ-0067,O-0548,m-002
+001345,Szczelina w Grani II,LEJ-0007,O-0605,m-002
+001346,Szczelina przed Bańdziochem,KSZ-0054,O-0535,m-002
+001347,Kominek przy Bańdziochu,KSZ-0046,O-0527,m-002
+001348,Trzyotworowy Kominek przy Bańdziochu,KSZ-0073,O-0554,m-002
+001349,Jaskinia Mylna,KSZ-0064,O-0545,m-004
+001350,Szczelina przy Bańdziochu,KSZ-0060,O-0541,m-002
+001351,Jaskinia Obłazkowa,KSZ-0064,O-0545,m-004
+001352,Nyża pod Bańdziochem,KSZ-0028,O-0509,m-002
+001353,Dziura pod Smoczą Jamą,KSW-0082,O-0300,m-002
+001354,Jaskinia w Kociołku pod Bańdziochem,KSZ-0101,O-0582,m-002
+001355,Dziura pod Raptawicą,KSZ-0057,O-0538,m-002
+001356,Szczelina przy Gładkim Żlebie,KSZ-0029,O-0510,m-002
+001357,Szczelina w Uwozisku,KSZ-0052,O-0533,m-002
+001358,Jaskinia Mysia,KSZ-0092,O-0573,m-002
+001359,Schronisko nad Bramą,KSZ-0086,O-0567,m-002
+001360,Jaskinia pod Zamkiem,KSW-0158,O-0376,m-002
+001361,Jaskinia Mała pod Zamkiem,KSW-0091,O-0309,m-002
+001362,Szczelina pod Niżnią Zbójnicką Turnią,KSW-0146,O-0364,m-002
+001363,Jaskinia Ziobrowa,KSW-0075,O-0293,m-002
+001364,Jaskinia pod Niżnią Zbójnicką Turnią,KSW-0177,O-0395,m-002
+001365,Mała Szczelina,KSW-0113,O-0331,m-002
+001366,Sokole Okno,KSZ-0062,O-0543,m-002
+001367,Jaskinia Wodna pod Raptawicką Turnią,KSZ-0017,O-0498,m-002
+001386,Jaskinia za Smrekiem,KSW-0067,O-0285,m-002
+001387,Jaskinia Raptawicka,KSZ-0047,O-0528,m-004
+001388,Dziura pod Mylną,KSZ-0001,O-0483,m-002
+001389,Jaskinia przy Żlebie,KSZ-0015,O-0496,m-002
+001390,Dziura nad Mylną,KSZ-0026,O-0507,m-002
+001391,Szczelina nad Mylną,KSZ-0070,O-0551,m-002
+001392,Dziura nad Jaskinią Raptawicką I,KSZ-0075,O-0556,m-002
+001393,Dziura nad Jaskinią Raptawicką II,KSZ-0078,O-0559,m-002
+001394,Dzwonnica,KSW-0109,O-0327,m-002
+001395,Groby,KSW-0210,O-0428,m-002
+001396,Jaskinia Poszukiwaczy Skarbów,KSW-0057,O-0275,m-002
+001397,Dziura ze Znakami,KSW-0199,O-0417,m-002
+001398,Jaskinia Wodna pod Pisaną,KSW-0214,O-0432,m-002
+001399,Zamulona Dziura,KSW-0127,O-0345,m-002
+001400,Wyzior,KSW-0232,O-0450,m-002
+001401,Jaskinia pod Jaworem,KSZ-0107,O-0588,m-002
+001402,Schron przy Smoczej Jamie,KSW-0223,O-0441,m-002
+001403,Dziura w Ścianie,KSW-0029,O-0247,m-002
+001404,Korytarzyk pod Zamkiem,KSW-0145,O-0363,m-002
+001405,Szczelina nad Żlebem,KSZ-0069,O-0550,m-002
+001406,Raptawicki Tunelik,KSZ-0019,O-0500,m-002
+001407,Zbójnicki Korytarzyk,KSW-0077,O-0295,m-002
+001408,Gawra,KSW-0036,O-0254,m-002
+001409,Zbójnicka Szczelina,KSW-0100,O-0318,m-002
+001410,Szczelina przy Mostku,KSW-0017,O-0235,m-002
+001411,Dziura nad Głazem,KSW-0061,O-0279,m-002
+001412,Jaskinia Jagnięca,KSW-0101,O-0319,m-002
+001413,Nyża nad Ziobrową,KSW-0102,O-0320,m-002
+001414,Nyża za Załomem,KSW-0106,O-0324,m-002
+001416,Jaskinia Skoruszowa,KSW-0110,O-0328,m-002
+001417,Szczelina pod Smoczą Jamą,KSW-0219,O-0437,m-002
+001418,Radkowa Dziura I,KSW-0092,O-0310,m-002
+001419,Jaskinia przy Perci,KSW-0167,O-0385,m-002
+001420,Radkowa Dziura II,KSW-0058,O-0276,m-002
+001421,Jaskinia nad Arkadą,KSW-0050,O-0268,m-002
+001422,Szczelina przy Arkadzie,KSW-0207,O-0425,m-002
+001423,Arkada,KSW-0115,O-0333,m-002
+001424,Żeleźniakowa Brama,KSZ-0104,O-0585,m-002
+001426,Jaskinia Owcza,KSW-0120,O-0338,m-002
+001427,Zasłonięta Szczelina,KSZ-0039,O-0520,m-002
+001428,Omszała Szczelina w Żeleźniaku,KSZ-0091,O-0572,m-002
+001429,Płaska Komórka w Żeleźniaku,KSZ-0080,O-0561,m-002
+001430,Szczelina na Grzędzie,KSZ-0002,O-0484,m-002
+001431,Wnęka na Grzędzie,KSZ-0037,O-0518,m-002
+001432,Szczelina w Żlebie z Bramką II,KSZ-0105,O-0586,m-002
+001433,Schron pod Tunelem,KSZ-0040,O-0521,m-002
+001434,Tunel w Żlebie z Bramką,KSZ-0093,O-0574,m-002
+001435,Jaskinia pod Bramką,KSZ-0102,O-0583,m-002
+001436,Szczelina w Żlebie z Bramką I,KSZ-0081,O-0562,m-002
+001437,Meanderek nad Mylną,KSZ-0024,O-0505,m-002
+001438,Nyża przed Bramą,KSZ-0025,O-0506,m-002
+001439,Nyża w Smytniej,KSZ-0083,O-0564,m-002
+001440,Krakowskie Okno,KSW-0006,O-0224,m-002
+001441,Jaskinia pod Oknem,KSW-0016,O-0234,m-002
+001442,Jaskinia z Konkrecjami Niżnia,KSW-0013,O-0231,m-002
+001443,Dziura z Konkrecjami Wyżnia,KSW-0097,O-0315,m-002
+001444,Korytarzyk pod Jagnięcą,KSW-0149,O-0367,m-002
+001445,Jaskinia Czarna,KSW-0201,O-0419,m-003
+001446,Świstowa Szczelina,MTZ-0043,O-0898,m-002
+001447,Dziura pod Arkadą,KSW-0028,O-0246,m-002
+001448,Studnia w Małej Świstówce,MTZ-0053,O-0908,m-002
+001449,Żółta Dziura,KSW-0051,O-0269,m-002
+001450,Dziura nad Studnią,MTZ-0045,O-0900,m-002
+001451,Piwniczka,MTZ-0005,O-0860,m-002
+001452,Dziura nad Zachodem,KSW-0023,O-0241,m-002
+001453,Ciasna Szczelina,MTZ-0036,O-0891,m-002
+001454,Mała Komora,MTZ-0010,O-0865,m-002
+001455,Dziura nad Zachodem Wyżnia,KSW-0119,O-0337,m-002
+001456,Dziura na Półce,MTZ-0051,O-0906,m-002
+001457,Schron pod Owczą I,KSW-0059,O-0277,m-002
+001458,Schron pod Owczą II,KSW-0229,O-0447,m-002
+001459-pza-2024,Piwnica Miętusia,MTZ-0017,O-0872,m-003
+001460,Dudzia Dziura,KSW-0155,O-0373,m-002
+001461,Ukryty Schron,KSW-0003,O-0221,m-002
+001462,Jaskinia Pajęcza,KSW-0068,O-0286,m-002
+001463,Schron z Napisami,KSW-0163,O-0381,m-002
+001464,Schron przy Arkadzie,KSW-0164,O-0382,m-002
+001465,Dziura w Ździarach,KSW-0175,O-0393,m-002
+001466,Nyża w Ździarach,KSW-0204,O-0422,m-002
+001467,Szczelina w Ratuszu,KSW-0089,O-0307,m-002
+001468,Jaworowa Szczelina,KSZ-0048,O-0529,m-002
+001469,Studnia w Dziurawem,MTZ-0012,O-0867,m-002
+001471,Jaskinia w Szerokiem,MTZ-0055,O-0910,m-004
+001472,Jaskinia Marmurowa,MTZ-0018,O-0873,m-005
+001473,Ptasia Studnia,MTZ-0015,O-0870,m-002
+001476,Jaskinia nad Piargiem,MTW-0041,O-0824,m-002
+001477,Jaskinia pod Dachem,MTW-0032,O-0815,m-002
+001478,Jaskinia Kozia,MTW-0013,O-0796,m-004
+001479,Dziura nad Żlebem,KSW-0038,O-0256,m-002
+001480,Studnia w Kazalnicy,MTZ-0011,O-0866,m-002
+001481,Żółty Schron,KSW-0039,O-0257,m-002
+001482,Studnia za Murem,MTZ-0031,O-0886,m-003
+001483,Nisza nad Żółtą Dziurą,KSW-0087,O-0305,m-002
+001485,Spękana Szczelina,KSW-0218,O-0436,m-002
+001486,Dwuotworowa Szczelina,KSW-0079,O-0297,m-002
+001487,Jaskinia pod Wierchem,MTZ-0047,O-0902,m-002
+001488,Schron w Upłazkowej Turni,KSW-0024,O-0242,m-002
+001489,Jaskinia Lodowa Mułowa,MTZ-0052,O-0907,m-002
+001490,Korytarz nad Dziurawem,MTZ-0033,O-0888,m-002
+001491,Studnia w Progu Mułowym,MTZ-0032,O-0887,m-002
+001492,Omszała Szczelina,MTZ-0040,O-0895,m-002
+001493,Korytarz nad Piargiem,MTW-0027,O-0810,m-002
+001494,Jaskinia przy Progu Mułowym,MTZ-0021,O-0876,m-002
+001495,Jaskinia Mała w Mułowej,MTZ-0027,O-0882,m-005
+001496,Schron nad Kominami,MTZ-0009,O-0864,m-002
+001497,Jaskinia Barania,MTW-0018,O-0801,m-002
+001498,Schron z Balkonem,MTZ-0001,O-0856,m-003
+001499,Dziura w Progu Litworowym,MTW-0002,O-0785,m-002
+001501,Szczelina w Ratuszu Miętusim,MTW-0042,O-0825,m-002
+001502,Jaskinia za Płytą,MTW-0049,O-0832,m-002
+001503,Dziura w Kominie,MTZ-0063,O-0918,m-002
+001504,Jaskinia przy Grzędzie,MTZ-0058,O-0913,m-002
+001505,Zawaliskowy Korytarz,MTZ-0054,O-0909,m-002
+001507,Jaskinia Lodowa w Twardych Spadach,MTZ-0006,O-0861,m-002
+001508,Dziura nad Szlakiem,MTW-0038,O-0821,m-002
+001509,Jaskinia za Zaciskiem,MTZ-0020,O-0875,m-002
+001510,Jaskinia za Ratuszem Śnieżna,MTW-0064,O-0847,m-002
+001511,Jaskinia Lejbusiowa,MTZ-0013,O-0868,m-004
+001512,Jaskinia za Ratuszem Szeroka,MTW-0029,O-0812,m-002
+001513,Jaskinia za Ratuszem Owalna,MTW-0055,O-0838,m-002
+001514,Zimny Aven,MTZ-0049,O-0904,m-002
+001515,Harnasiowa Szczelina,MTZ-0019,O-0874,m-002
+001516,Krucha Szczelina,MTZ-0048,O-0903,m-002
+001517,Szczelina na Drodze Steckiego,MTW-0033,O-0816,m-003
+001518,Górne Kominy,MTZ-0007,O-0862,m-002
+001519,Szczelina w Progu Mułowym,MTZ-0061,O-0916,m-002
+001520,Schron przy Studni,MTZ-0046,O-0901,m-002
+001521,Jaskinia Lodowa Miętusia,MTZ-0022,O-0877,m-002
+001522,Jaskinia Turoniowa,MTW-0066,O-0849,m-002
+001523,Śnieżny Awen,MTZ-0057,O-0912,m-002
+001524,Kobylarzowa Szczelina,MTW-0012,O-0795,m-002
+001526,Schron w Progu Mułowym,MTZ-0056,O-0911,m-002
+001527,Dziura pod Ratuszem,MTW-0057,O-0840,m-003
+001528,Bliźniaczy Komin,MTW-0046,O-0829,m-003
+001529,Schron pod Twardymi Spadami,MTZ-0060,O-0915,m-002
+001530,Nisza w Kobylarzowej Turni,MTW-0025,O-0808,m-002
+001531,Wciągająca Szczelina,MTW-0056,O-0839,m-002
+001532,Schron w Dolinie Litworowej,MTW-0007,O-0790,m-002
+001533,Niebieska Studnia,MTW-0036,O-0819,m-004
+001534,Nyża pod Schronem w Dolinie Litworowej,MTW-0037,O-0820,m-002
+001535,Jaskinia pod Wantą,MTW-0054,O-0837,m-004
+001536,Dziura Małołącka Mała,MLZ-0050,O-0727,m-002
+001537,Jaskinia Małołącka,MLZ-0025,O-0703,m-002
+001538,Jaskinia Śnieżna Studnia,MLZ-0059,O-0736,m-002
+001539,Jaskinia nad Lodową Litworową,MTW-0053,O-0836,m-002
+001540,Dolny Lej,MLZ-0062,O-0739,m-002
+001541,Szczelina za Płytą,MTW-0044,O-0827,m-002
+001542,Jaskinia z Dolomitami,MLZ-0003,O-0681,m-002
+001543,Studzienka za Ratuszem,MTW-0034,O-0817,m-002
+001544,Jaskinia pod Śnieżną Studnią,MLZ-0065,O-0742,m-002
+001545,Szczelina nad Ptasią,MTZ-0059,O-0914,m-002
+001546,Dziurka w Trawce,MTW-0011,O-0794,m-002
+001547,Jaskinia Wyżnia Litworowa,MTW-0008,O-0791,m-004
+001548,Dziura w Grzędzie II,MTW-0016,O-0799,m-004
+001549,Dziura w Grzędzie I,MTW-0050,O-0833,m-004
+001550,Jaskinia Omszała,MLZ-0049,O-0726,m-002
+001551,Jaskinia Ciasna w Groniu,MLZ-0064,O-0741,m-002
+001552,Kominek obok Ciasnej w Groniu,MLZ-0053,O-0730,m-002
+001553,Nyża pod Ratuszem,MLZ-0040,O-0717,m-002
+001554,Dziura pod Żródłem Ratusz,MLZ-0027,O-0705,m-002
+001555,Szczelina nad Strzelistą,MLZ-0082,O-0759,m-002
+001556,Dziura w Wantach,MLZ-0034,O-0711,m-002
+001557,Jaskinia Mała Zaruskiego,MLZ-0044,O-0721,m-002
+001558,Jaskinia Trójkątna,MLZ-0026,O-0704,m-002
+001559,Awen w Ratuszu,MLZ-0023,O-0701,m-002
+001560,Ukryta Dziura,MLZ-0037,O-0714,m-002
+001561,Studnia z Kosówką,MLZ-0022,O-0700,m-002
+001562,Królicza Jama,MLZ-0024,O-0702,m-002
+001563,Średni Lej,MLZ-0079,O-0756,m-003
+001564,Świstowa Studnia,MLZ-0046,O-0723,m-002
+001565,Awen z Korkiem Śnieżnym,MLZ-0063,O-0740,m-002
+001566,Jaskinia pod Strzelistą,MLZ-0014,O-0692,m-002
+001567,Jaskinia Strzelista,MLZ-0054,O-0731,m-002
+001568,Komora Gwiaździsta,MLZ-0028,O-0706,m-002
+001569,Jaskinia w Wielkiej Turni,MLZ-0004,O-0682,m-002
+001570,Dziura pod Świstową Studnią,MLZ-0069,O-0746,m-002
+001571,Wilczy Schron,MLZ-0018,O-0696,m-002
+001572,Górny Lej,MLZ-0006,O-0684,m-002
+001573,Jaskinia przy Przechodzie,MLZ-0007,O-0685,m-002
+001574,Mnichowa Studnia Wyżnia,MLW-0054,O-0678,m-001
+001575,Studnia przy Przechodzie,MLZ-0001,O-0679,m-002
+001576,Dziura w Litworowej,MTW-0026,O-0809,m-002
+001577,Zaspałkowa Szczelina,MLW-0014,O-0638,m-003
+001578,Jaskinia w Trawie,MTW-0003,O-0786,m-002
+001579,Jaskinia przy Ryglu,MTW-0022,O-0805,m-002
+001580,Jaskinia Pomarańczarnia,MLW-0018,O-0642,m-002
+001581,Jędrusiowa Dziura,MLZ-0039,O-0716,m-002
+001582,Jaskinia przy Jędrusiowej Dziurze,MLZ-0002,O-0680,m-002
+001583,Schron pod Jędrusiową Dziurą,MLZ-0048,O-0725,m-002
+001584,Chuda Mnichowa Studnia,MLW-0013,O-0637,m-002
+001586,Mała Mnichowa Studzienka,MLW-0017,O-0641,m-002
+001587,Studnia na Szlaku,MTW-0047,O-0830,m-002
+001588,Szczelina w Litworowej,MTW-0014,O-0797,m-002
+001590,Koprowa Studnia,MLW-0020,O-0644,m-003
+001591,Szara Studnia,MTW-0020,O-0803,m-003
+001592,Bliźniacza Studnia,MLZ-0012,O-0690,m-003
+001593,Szczelina w Pośredniej Turni,MLZ-0042,O-0719,m-002
+001594,Szuflada Dolna,MLZ-0083,O-0760,m-002
+001595,Mnichowa Studnia,MLW-0026,O-0650,m-002
+001596,Szuflada Górna,MLZ-0013,O-0691,m-002
+001597,Jaskinia pod Progiem,MLZ-0070,O-0747,m-002
+001598,Jaskinia w Trawniczku,MLW-0003,O-0627,m-002
+001599,Dziura pod Siodełkiem,MLZ-0030,O-0707,m-002
+001600,Dziurka nad Piargiem,MLW-0034,O-0658,m-002
+001601,Dziura w Czerwonym Grzbiecie,MLZ-0015,O-0693,m-002
+001602,Mokry Schron,MLW-0029,O-0653,m-002
+001603,Jaskinia Zośka,MLZ-0057,O-0734,m-002
+001604,Zagonna Studnia,MLZ-0055,O-0732,m-002
+001605,Jaskinia za Mnichem,MLW-0035,O-0659,m-002
+001606,Duży Schron,MLW-0007,O-0631,m-002
+001607,Zawalony Schron,MLZ-0032,O-0709,m-002
+001608,Szczelina nad Dziurą w Wantach I,MLZ-0043,O-0720,m-002
+001609,Szczelina nad Dziurą w Wantach II,MLZ-0011,O-0689,m-002
+001610,Maćkowa Dziura,MLZ-0005,O-0683,m-002
+001611,Nyża pod Wielką Turnią,MLZ-0060,O-0737,m-002
+001612,Nyża w Baranich Schodkach I,MLZ-0058,O-0735,m-002
+001613,Nyża w Baranich Schodkach II,MLZ-0036,O-0713,m-002
+001614,Komórka przy Średnim Leju,MLZ-0075,O-0752,m-002
+001617,Dziura przy Lodowej Małołąckiej I,MLW-0021,O-0645,m-002
+001618,Szczelina Mnichowa,MLW-0004,O-0628,m-002
+001619,Szczelina w Mnichowych Turniach II,MLW-0019,O-0643,m-002
+001620,Szczelina w Mnichowych Turniach I,MLW-0033,O-0657,m-002
+001621,Dziura Mnichowa Mała,MLW-0005,O-0629,m-002
+001622,Dziura przy Lodowej Małołąckiej II,MLW-0015,O-0639,m-002
+001623,Dziura przy Lodowej Małołąckiej III,MLW-0030,O-0654,m-002
+001624,Dziura pod Lodową Małołącką I,MLW-0012,O-0636,m-002
+001626,Jaskinia w Piekle,BYZ-0033,O-0092,m-002
+001627,Jaskinia Lodowa Małołącka,MLW-0011,O-0635,m-002
+001630,Dziura przy Piargu,BYZ-0002,O-0061,m-002
+001631,Szczelina w Kopie,BYZ-0032,O-0091,m-002
+001646,Kominki w Panienkach Smytniańskich,KSZ-0003,O-0485,m-002
+001647,Szczelina w Panienkach Smytniańskich,KSZ-0018,O-0499,m-002
+001648,Jaskinia Przeziorowa,KSW-0069,O-0287,m-002
+001649,Szczelina w Ścianie,KSW-0193,O-0411,m-002
+001650,Jaskinia w Żarze,KSW-0233,O-0451,m-002
+001651,Dziura za Modrzewiami,KSW-0086,O-0304,m-002
+001652,Jaskinia Psia,KSW-0002,O-0220,m-002
+001653,Krakowska Piwnica,KSW-0157,O-0375,m-002
+001654,Jaskinia Piarżysta,KSW-0026,O-0244,m-002
+001655,Jaskinia Zakosista,KSW-0135,O-0353,m-002
+001656,Dziura pod Smrekiem,KSW-0136,O-0354,m-002
+001657,Jaskinia Ciasna,KSW-0054,O-0272,m-002
+001658,Jaskinia Dwuotworowa Krakowska,KSW-0022,O-0240,m-002
+001659,Trójkątny Schron,KSW-0190,O-0408,m-002
+001660,Koliby,KSW-0125,O-0343,m-002
+001661,Dziura pod Wantą,KSW-0099,O-0317,m-002
+001662,Jaskinia Wołoszyńska Wyżnia,PL-0038,O-0969,m-002
+001663,Jaskinia pod Okapem,KSW-0235,O-0453,m-002
+001664,Jaskinia Wołoszyńska Niżnia,PL-0035,O-0966,m-002
+001665,Jaskinia Wysoka,KSW-0189,O-0407,m-004
+001666,Studzienka w Ciemniaku,KSW-0025,O-0243,m-002
+001669,Dziura w Krzesanicy I,MTZ-0028,O-0883,m-002
+001670,Schron przy Zakosistej,KSW-0035,O-0253,m-002
+001671,Szczelina w Krzesanicy I,MTZ-0034,O-0889,m-002
+001672,Szczelina w Krzesanicy II,MTZ-0064,O-0919,m-002
+001673,Szczelina w Krzesanicy III,MTZ-0002,O-0857,m-002
+001674,Dziura w Krzesanicy II,MTZ-0014,O-0869,m-002
+001675,Schron z Watrą,KSW-0071,O-0289,m-002
+001676,Szczelina w Ciemniaku,KSW-0049,O-0267,m-002
+001677,Dziura w Ciemniaku,KSW-0186,O-0404,m-002
+001678,Ósemka,KSW-0005,O-0223,m-002
+001679,Jaskinia z Mostami,KSW-0052,O-0270,m-002
+001680,Litworowa Studnia,MTW-0058,O-0841,m-002
+001681,Wyżnia Szczelina w Zadnim Kościelcu,SUW-0006,O-1033,m-002
+001682,Jaskinia Hakowa,KSW-0234,O-0452,m-002
+001683,Dziura nad Trawiastym Progiem,KSW-0030,O-0248,m-002
+001684,Jaskinia Gankowa,KSW-0131,O-0349,m-002
+001685,Krasowa Nisza,KSW-0004,O-0222,m-002
+001686,Gruzowa Dziura,KSW-0020,O-0238,m-002
+001687,Ptasi Schron,KSW-0220,O-0438,m-002
+001688,Mokra Szczelina,KSW-0211,O-0429,m-002
+001689,Korytarzyk w Żlebie Niedźwiedź,KSW-0056,O-0274,m-002
+001690,Dziura w Wielkiej Turni,KSW-0128,O-0346,m-002
+001691,Szczelina pod Gankową I,KSW-0172,O-0390,m-002
+001692,Szczelina pod Gankową II,KSW-0001,O-0219,m-002
+001693,Szczelina pod Gankową III,KSW-0148,O-0366,m-002
+001694,Szczelina w Zadnim Kościelcu,SUW-0007,O-1034,m-002
+001695,Schron w Zadnim Kościelcu,SUW-0002,O-1029,m-002
+001696,Schron przy Źródle,SUW-0005,O-1032,m-002
+001697,Dziura nad Nową Roztoką,PL-0006,O-0937,m-002
+001698,Dziura nad Roztoką,PL-0013,O-0944,m-002
+001699,Świnicka Koleba,SUW-0001,O-1028,m-002
+001700,Świnicka Koleba Niżnia,SUW-0004,O-1031,m-002
+001701,Jaskinia Lodowa w Ciemniaku,KSW-0173,O-0391,m-002
+001702,Dziura w Miedzianym Kosturze I,PL-0020,O-0951,m-002
+001703,Cubryńska Dziura II,PL-0028,O-0959,m-002
+001704,Dziura w Miedzianym Kosturze II,PL-0026,O-0957,m-002
+001705,Szczelina nad Lodową,KSW-0161,O-0379,m-002
+001706,Jaskinia Lodowa Krakowska,KSW-0187,O-0405,m-002
+001707,Śnieżna Szczelina,KSW-0179,O-0397,m-002
+001708,Lustrzana Szczelina,KSW-0047,O-0265,m-002
+001709,Kozi Schron,KSW-0226,O-0444,m-002
+001710,Studnia Kuturniańska,KSW-0170,O-0388,m-002
+001711,Schron przy Studni Kuturniańskiej,KSW-0112,O-0330,m-002
+001712,Jaskinia Zawaliskowa w Szerokiem,KSW-0213,O-0431,m-002
+001713,Kamienista Szczelina,KSW-0118,O-0336,m-002
+001715,Dziura w Żabiem,PL-0039,O-0970,m-002
+001716,Szczelina pod Lodową,KSW-0108,O-0326,m-002
+001717,Jaskinia Żabia Lodowa,PL-0027,O-0958,m-002
+001718,Szczelina w Tomanowym Grzbiecie I,KSW-0140,O-0358,m-002
+001719,Wielka Żabia Szpara,PL-0002,O-0933,m-002
+001720,Szczelina w Tomanowym Grzbiecie II,KSW-0076,O-0294,m-002
+001721,Szczelina w Tomanowym Grzbiecie III,KSW-0231,O-0449,m-002
+001723,Szczelina w Tomanowym Grzbiecie IV,KSW-0126,O-0344,m-002
+001724,Studnia w Dziurawej Czubie,PL-0023,O-0954,m-002
+001725,Szczelina w Tomanowym Grzbiecie V,KSW-0168,O-0386,m-002
+001726,Szczelina w Tomanowym Grzbiecie VI,KSW-0122,O-0340,m-002
+001727,Mnichowy Komin,PL-0045,O-0976,m-002
+001728,Dziura nad Zawaliskiem,KSW-0063,O-0281,m-002
+001729,Studnia przy Mnichowym Kominie,PL-0041,O-0972,m-002
+001730,Dziura pod Zawaliskiem,KSW-0103,O-0321,m-002
+001731,Dziura w Wysokim Grzbiecie,KSW-0178,O-0396,m-002
+001732,Jaskinia przy Studni w Mnichu,PL-0034,O-0965,m-002
+001734,Cubryńska Dziura I,PL-0043,O-0974,m-002
+001747,Cubryńska Dziura III,PL-0007,O-0938,m-002
+001748,Szpara pod Rysami,PL-0022,O-0953,m-003
+001749,Jaskinia Jaszczurowska Wodna,OLC-0002,O-0925,m-002
+004046,Schron w Żlebie Jaroniec,LEJ-0015,O-0613,m-002
+004047,Siwiańska Nyża,CHZ-0002,O-0177,m-002
+004048,Szczelina w Małych Koryciskach,CHZ-0004,O-0179,m-002
+004066,Wilcza Nora,CHZ-0013,O-0188,m-002
+004067,Skośna Szpara,CHZ-0005,O-0180,m-002
+004068,Nyża w Wielkich Koryciskach,CHZ-0003,O-0178,m-002
+004069,Schron w Wielkich Koryciskach II,CHZ-0008,O-0183,m-002
+004070,Szczelina w Wielkich Koryciskach,CHZ-0010,O-0185,m-002
+004071,Schron nad Szczeliną w Wielkich Koryciskach,CHZ-0022,O-0197,m-002
+004072,Schron w Małym Reglu,KSW-0139,O-0357,m-002
+004073,Dziura w Czerwonym Groniku,STN-0004,O-0993,m-002
+004074,Szczelina w Czerwonym Groniku,STN-0001,O-0990,m-002
+004075,Dziura w Jatkach,BRA-0002,O-0011,m-002
+004086,Schron w Żlebie Goryckiego,KSW-0184,O-0402,m-002
+004106,Schronisko w Dolinie za Bramką,BRA-0001,O-0010,m-002
+004126,Dziurka w Organach,KSW-0180,O-0398,m-002
+004146,Schron nad Progiem,KSW-0182,O-0400,m-002
+004147,Schron nad Doliną,KSZ-0058,O-0539,m-002
+004166,Jaskinia pod Żebrem,MLZ-0084,O-0761,m-002
+004167,Korytarz nad Zagonem,MLZ-0074,O-0751,m-002
+004173,Schron w Piecach,CHW-0020,O-0139,m-002
+004174,Nyża pod Jaskinią w Kosówkach,LEJ-0008,O-0606,m-002
+004175,Schron z Kijem,KSW-0045,O-0263,m-002
+004176,Nasza Dziura,KSW-0212,O-0430,m-002
+004186,Krowi Tunel,KSW-0205,O-0423,m-002
+004206,Nyża za Półką,DZI-0003,O-0210,m-002
+004207,Schron nad Dziurą Wyżnią,DZI-0001,O-0208,m-002
+004208,Ziobrowy Schron,KSW-0011,O-0229,m-002
+004226,Grotka przy Huciskach,CHZ-0019,O-0194,m-002
+004246,Jaskinia Zapylna,MTZ-0035,O-0890,m-002
+004266,"Schronisko w Międzyścianach ""nad II""",CHW-0030,O-0149,m-002
+004286,Dziura w Czarnej Turni I,STR-0016,O-1009,m-002
+004287,Dziura w Czarnej Turni II,STR-0003,O-0996,m-002
+004288,Dziura w Czarnej Turni III,STR-0013,O-1006,m-002
+004289,Kalacki Korytarzyk,BYZ-0019,O-0078,m-002
+004306,Dmuchająca Szczelina,CHW-0042,O-0161,m-002
+004307,Okap przed Bramą,CHW-0011,O-0130,m-002
+004326,Zbójnicka Rura,KSW-0019,O-0237,m-002
+004327,Serowa Dziura,KSW-0105,O-0323,m-002
+004328,Jaskinia w Zbójnickiej Turni,KSW-0181,O-0399,m-002
+004346,Korytarzyk w Szczelinie,KSW-0191,O-0409,m-002
+004347,Schron za Smoczą Jamą,KSW-0203,O-0421,m-002
+004348,Zbójnicka Piwnica,KSW-0215,O-0433,m-002
+004349,Nyża ze Znakami,KSZ-0098,O-0579,m-002
+004350,Paszcza Rekina,KSW-0104,O-0322,m-002
+004351,Szczelina na Zakręcie I,KSW-0132,O-0350,m-002
+004366,Szczelina na Zakręcie II,KSW-0040,O-0258,m-002
+004367,Rura przy Oknie,KSW-0227,O-0445,m-002
+004368,Jaskinia nad Percią,KSW-0116,O-0334,m-002
+004369,Mała Gawra,KSW-0152,O-0370,m-002
+004370,Szczelina za Ptakową Turnią,KSW-0080,O-0298,m-002
+004371,Upłazkowa Koleba,KSW-0162,O-0380,m-002
+004372,Upłazkowa Szczelina,KSW-0117,O-0335,m-002
+004373,Lustrzany Korytarz,KSW-0095,O-0313,m-002
+004374,Tunel pod Upłazkowym Przechodem,KSW-0165,O-0383,m-002
+004386,Pasterski Schron,CHZ-0006,O-0181,m-002
+004387,Okap nad Kościołem,CHW-0007,O-0126,m-002
+004388,Dziura w Ździarach Wyżnia,KSW-0141,O-0359,m-002
+004389,Okap w Ździarach,KSW-0070,O-0288,m-002
+004390,Komin w Ździarach,KSW-0074,O-0292,m-002
+004391,Schron w Organach,KSW-0206,O-0424,m-002
+004392,Dmuchawa,CHW-0017,O-0136,m-002
+004394,Dudowy Okap,CHW-0004,O-0123,m-002
+004406,Jaskinia Ciepła,KSW-0114,O-0332,m-002
+004407,Schron przy Wielkiej Turni,KSW-0098,O-0316,m-002
+004408,Jaskinia za Ratuszem Zimna,MTW-0019,O-0802,m-002
+004409,Znana Studnia,MTW-0061,O-0844,m-002
+004410,Schron nad Zakosistą,KSW-0043,O-0261,m-002
+004411,Jaskinia Siwy Kocioł,MLZ-0009,O-0687,m-002
+004412,Krakowska Szczelina,KSW-0012,O-0230,m-002
+004413,Schron pod Przeziorową,KSW-0217,O-0435,m-002
+004414,Szczelina za Siedmiu Progami,KSW-0064,O-0282,m-002
+004415,Jaskinia Zawaliskowa Tomanowa,KSW-0085,O-0303,m-002
+004416,Mała Szczelina w Tomanowym Grzbiecie,KSW-0236,O-0454,m-002
+004417,Krakowski Okap,KSW-0018,O-0236,m-002
+004418,Drugi Krakowski Okap,KSW-0033,O-0251,m-002
+004419,Druga Krakowska Szczelina,KSW-0078,O-0296,m-002
+004420,Mały Krakowski Schron,KSW-0154,O-0372,m-002
+004421,Tomanowy Okap,KSW-0197,O-0415,m-002
+004422,Szczelina przy Tomanowym Okapie,KSW-0062,O-0280,m-002
+004423,Schron nad Tomanową,KSW-0107,O-0325,m-002
+004424,Okno nad Tomanową,KSW-0222,O-0440,m-002
+004425,Rzędowa Szczelina,KSW-0171,O-0389,m-002
+004426,Grota w Rzędach,KSW-0138,O-0356,m-002
+004427,Niski Schron nad Tomanową,KSW-0142,O-0360,m-002
+004428,Niżni Okap nad Tomanową,KSW-0159,O-0377,m-002
+004429,Wyżni Okap nad Tomanową,KSW-0195,O-0413,m-002
+004430,Grota nad Małą Przełączką,KSW-0055,O-0273,m-002
+004431,Tomanowa Szczelina I,KSW-0228,O-0446,m-002
+004432,Tomanowa Szczelina II,KSW-0196,O-0414,m-002
+004433,Szczelina nad Tomanową I,KSW-0221,O-0439,m-002
+004434,Szczelina nad Tomanową II,KSW-0083,O-0301,m-002
+004435,Dziura w Stole,KSW-0088,O-0306,m-002
+004446,Jaskinia Maleńka w Smreczyńskim Wierchu,PL-0021,O-0952,m-002
+004447,Jaskinia w Smreczyńskim Wierchu,PL-0011,O-0942,m-002
+004448,Staszkowa Studnia,PL-0016,O-0947,m-002
+004466,Okap z Kurtyną,KSW-0044,O-0262,m-002
+004486,Nisza w Organach,KSW-0150,O-0368,m-002
+004487,Nisza w Organach II,KSW-0192,O-0410,m-002
+004488,Krakowski Schron,KSW-0041,O-0259,m-002
+004489,Komin w Niskiej Turni,KSW-0060,O-0278,m-002
+004490,Szczelina nad Korytem,KSW-0073,O-0291,m-002
+004491,Grota nad Korytem,KSW-0046,O-0264,m-002
+004492,Jaskinia nad Beczką,KSW-0183,O-0401,m-002
+004506,Dziura nad Zabijakiem I,LEJ-0003,O-0601,m-002
+004507,Dziura nad Zabijakiem II,LEJ-0013,O-0611,m-002
+004586,Szczelina przed Sową,KSZ-0074,O-0555,m-002
+004587,Szczelinka w Głębowcu,KSZ-0055,O-0536,m-002
+004588,Kościół,KSW-0151,O-0369,m-002
+004718,Koszowa Dziura,PL-0042,O-0973,m-002
+004719,Jaskinia Koszowa,PL-0005,O-0936,m-002
+004720,Szczelina nad Lejem,PL-0024,O-0955,m-002
+004721,Wyżnia Koszowa Dziura,PL-0031,O-0962,m-002
+004766,Meander w Małołąckim Siodle,MLZ-0077,O-0754,m-002
+004787,Jaskinia Niespodzianka,MTZ-0026,O-0881,m-002
+004846,Capkowa Szczelina,BIA-0002,O-0002,m-002
+004866,Jaskinia Harda,MTW-0015,O-0798,m-002
+004867,Szczelina za Ratuszem,MTW-0028,O-0811,m-002
+010865,Jaskinia Kokonowa,CHZ-0009,O-0184,m-002
+010935,Jaskinie Pawlikowskiego,KSZ-0064,O-0545,m-004
+011037,Filipczańskie Okno,PL-0004,O-0935,m-002
+011038,Szczelina za Paśnikiem,PL-0040,O-0971,m-002
+011039,Schron w Żlebie za Skałką,PL-0036,O-0967,m-002
+011040,Jaworzyński Schron,PL-0008,O-0939,m-002
+011041,Łężna Dziura,PL-0012,O-0943,m-002
+011042,Nyża nad Grotą w Jaworzyńskim Żlebie,PL-0003,O-0934,m-002
+011043,Zbójnicka Kapliczka,PL-0032,O-0963,m-002
+011044,Schron przy Grocie w Jaworzyńskim Żlebie,PL-0009,O-0940,m-002
+011045,Okienko w Jaworzyńskim Żlebie,PL-0017,O-0948,m-002
+011046,Siwiańskie Okno,CHZ-0015,O-0190,m-002
+011047,Siwiański Schron,CHZ-0016,O-0191,m-002
+011048,Schron pod Siwiańskim Oknem,CHZ-0024,O-0199,m-002
+011049,Dziura za Porzeczkami,PL-0033,O-0964,m-002
+011050,Koziarska Dziura,PL-0037,O-0968,m-002
+011051,Jasiowa Nyża,BRA-0004,O-0013,m-002
+011053,Koleba nad Doliną Białego,BIA-0001,O-0001,m-002
+011055,Dziura nad Śnieżną Studnią,MLZ-0061,O-0738,m-002
+011056,Trzeszcząca Szczelina,MTZ-0039,O-0894,m-002
+011057,Świstowy Worek,MTZ-0041,O-0896,m-002
+011058,Mnichowy Korytarz,MLW-0025,O-0649,m-002
+011059,Schron pod Mnichem,MLW-0031,O-0655,m-002
+011291,Kozie Okna,MLW-0032,O-0656,m-002
+011292,Nyża przy Kozich Oknach,MLW-0002,O-0626,m-002
+cynamonowa-jaskinie-101,Jaskinia Cynamonowa,CHZ-0035,O-0205,m-001

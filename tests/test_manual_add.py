@@ -19,6 +19,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline'))
 from validation import validate_plan, read_registry
+from coordinate_source import verify
 from gps_kataster_coordinates import load_best_measurements
 from orientation import rotation, validate_orientation
 
@@ -58,7 +59,7 @@ class ManualAddTest(unittest.TestCase):
             image.putpixel((image_id - 101, 1), 255)
             image.save(path)
         self.save_cave()
-        self.index = load_best_measurements(ROOT / 'data/coordinate-source/best-measurements-v1.3.1.csv')
+        self.index = load_best_measurements(verify())
 
     def save_cave(self):
         self.jsonl.write_text(json.dumps(self.cave) + '\n')
@@ -70,7 +71,7 @@ class ManualAddTest(unittest.TestCase):
         args = ['--cave', 'test-cave', '--plan-id', plan_id, '--image-id', str(image_id),
                 '--scraper-dir', str(self.scraper), '--jsonl', str(self.jsonl),
                 '--data-dir', str(self.data), '--image-sha256', hashlib.sha256(self.source(image_id).read_bytes()).hexdigest(),
-                '--gps-kataster-object-id', 'KSZ-0033', '--entrance-x', '2.25', '--entrance-y', '3.5',
+                '--gps-kataster-object-id', 'O-0514', '--entrance-x', '2.25', '--entrance-y', '3.5',
                 '--pixels-per-meter', '2', '--entrance-source', 'Klik w symbol otworu na obrazie mono',
                 '--scale-source', 'Odcinek podziałki 10 m na obrazie mono',
                 '--north-reference', reference, '--decision-date', '2026-10-25',
@@ -110,13 +111,13 @@ class ManualAddTest(unittest.TestCase):
         self.assertEqual(meta['cave']['source_cave_id'], 'test-cave')
         self.assertEqual(meta['cave']['dir_id'], 'test-plan-2')
         self.assertEqual(meta['image']['image_id'], 102)
-        self.assertEqual(meta['coordinates']['gps_kataster_object_id'], 'KSZ-0033')
+        self.assertEqual(meta['coordinates']['gps_kataster_object_id'], 'O-0514')
         self.assertEqual((plan / 'image.tif').read_bytes(), self.source().read_bytes())
         self.assertEqual(meta['north']['angle_origin'], 'measured')
         self.assertFalse(meta['north']['all_skipped'])
         self.assertNotIn('historical', meta['orientation'])
         self.assertEqual(meta['orientation']['status'], 'unverified')
-        self.assertEqual(resolved['coordinates']['lat'], self.index.by_object_id['KSZ-0033'].lat)
+        self.assertEqual(resolved['coordinates']['lat'], self.index.by_object_id['O-0514'].lat)
         self.assertTrue(meta['provenance']['entrance']['source'])
         self.assertTrue(meta['provenance']['scale']['source'])
         self.assertEqual(meta['provenance']['coordinates']['sha256'],

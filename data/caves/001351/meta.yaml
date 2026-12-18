@@ -10,7 +10,7 @@ image:
   width: 5692
   height: 2692
 coordinates:
-  gps_kataster_object_id: KSZ-0064  # Kliknięcie wskazuje południowy otwór Mylnej na wspólnym planie.
+  gps_kataster_object_id: O-0545  # Kliknięcie wskazuje południowy otwór Mylnej na wspólnym planie.
   lat: '{{ gps_kataster.objects[gps_kataster_object_id].lat }}'
   lon: '{{ gps_kataster.objects[gps_kataster_object_id].lon }}'
 entrance:

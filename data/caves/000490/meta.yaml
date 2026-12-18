@@ -9,7 +9,7 @@ image:
   width: 13202
   height: 8430
 coordinates:
-  gps_kataster_object_id: MLZ-0068
+  gps_kataster_object_id: O-0745
   notes: Punkt entrance na planie systemu wskazuje podpisany otwór Jaskini Śnieżnej (T.E-13.1; 0,0). Dawne powiązanie MLZ-0029
     odnosiło się do geometrycznego środka systemu z rekordu PIG 490, a nie do tego otworu.
   lat: '{{ gps_kataster.objects[gps_kataster_object_id].lat }}'

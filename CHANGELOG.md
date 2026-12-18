@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.8.0 — Stałe identyfikatory otworów KOT (2026-12-18)
+
+- Przypięto [KOT v3.0.0](https://github.com/dlubom/gps-kataster-obiektow-tatr/releases/tag/v3.0.0).
+  Wszystkie 815 planów korzysta ze stałych identyfikatorów 813 otworów
+  (`O-xxxx`). Pomiar Best, położenie, skala i obrót każdego planu pozostały
+  bez zmian. Ponownie sprawdzono 1403 wyjątki QA.
+  [Raport wpływu](docs/COORDINATE_SOURCE.md#stałe-id-otworów-kot)
+- W manifeście `measurement.object_id` zawiera teraz stałe ID otworu.
+  Do łączenia planów ze starszymi danymi służy
+  [tabela dawnych i nowych ID](docs/reports/coordinate-source-v3.0.0-links.csv).
+
 ## v0.7.11 — Plan Jaskini Cynamonowej (2026-11-17)
 
 - Dodano rzut poziomy Jaskini Cynamonowej (`cynamonowa-jaskinie-101`), rysunek

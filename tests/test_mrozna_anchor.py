@@ -24,7 +24,7 @@ class MroznaAnchorTest(unittest.TestCase):
         x, y = 20695.166666666668, 1733.1666666666667
         actual = (params['A']*(x-.5) + params['B']*(y-.5) + params['C'],
                   params['D']*(x-.5) + params['E']*(y-.5) + params['F'])
-        row = index.by_object_id['KSW-0256']
+        row = index.by_object_id['O-0474']
         expected = generator.TRANSFORMER.transform(row.lon, row.lat)
         # Próg dotyczy położenia symbolu względem kotwicy, nie jakości GPS.
         self.assertLess(math.dist(actual, expected), .05)

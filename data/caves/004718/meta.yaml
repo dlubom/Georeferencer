@@ -9,7 +9,7 @@ image:
   width: 940
   height: 748
 coordinates:
-  gps_kataster_object_id: PL-0042
+  gps_kataster_object_id: O-0973
   lat: '{{ gps_kataster.objects[gps_kataster_object_id].lat }}'
   lon: '{{ gps_kataster.objects[gps_kataster_object_id].lon }}'
 entrance:

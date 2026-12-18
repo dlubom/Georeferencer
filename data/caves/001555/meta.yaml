@@ -9,7 +9,7 @@ image:
   width: 718
   height: 1290
 coordinates:
-  gps_kataster_object_id: MLZ-0082
+  gps_kataster_object_id: O-0759
   lat: '{{ gps_kataster.objects[gps_kataster_object_id].lat }}'
   lon: '{{ gps_kataster.objects[gps_kataster_object_id].lon }}'
 entrance:

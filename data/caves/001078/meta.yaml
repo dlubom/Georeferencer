@@ -9,7 +9,7 @@ image:
   width: 464
   height: 920
 coordinates:
-  gps_kataster_object_id: LEJ-0012
+  gps_kataster_object_id: O-0610
   lat: '{{ gps_kataster.objects[gps_kataster_object_id].lat }}'
   lon: '{{ gps_kataster.objects[gps_kataster_object_id].lon }}'
 entrance:

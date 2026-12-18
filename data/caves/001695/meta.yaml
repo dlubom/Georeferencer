@@ -9,7 +9,7 @@ image:
   width: 484
   height: 680
 coordinates:
-  gps_kataster_object_id: SUW-0002
+  gps_kataster_object_id: O-1029
   lat: '{{ gps_kataster.objects[gps_kataster_object_id].lat }}'
   lon: '{{ gps_kataster.objects[gps_kataster_object_id].lon }}'
 entrance:

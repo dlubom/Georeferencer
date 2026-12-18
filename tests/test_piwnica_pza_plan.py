@@ -30,7 +30,8 @@ class PiwnicaPzaPlanTest(unittest.TestCase):
 
     def test_external_publication_identity_and_two_raster_sizes(self):
         self.assertEqual(self.meta['cave']['source_cave_id'], '001459')
-        self.assertEqual(self.meta['coordinates']['gps_kataster_object_id'], 'MTZ-0017')
+        self.assertEqual(self.meta['coordinates']['gps_kataster_object_id'], 'O-0872')
+        self.assertEqual(self.meta['provenance']['coordinates']['object_id'], 'MTZ-0017')
         self.assertEqual(self.meta['image']['id_namespace'], 'local:pza-polish-caving')
         self.assertEqual(self.source['document']['page'], 17)
         self.assertEqual(self.meta['provenance']['registry']['sha256'],

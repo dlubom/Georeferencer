@@ -70,7 +70,7 @@ Nie ma historycznego TFW T02 ani prawa do kąta/wyjątku innego planu.
 ## Pełne wywołania na danych syntetycznych
 
 Poniższe przykłady są wykonywalnym ćwiczeniem w `/tmp`, nie dodają rzeczywistych
-planów. Syntetyczny symbol otworu celowo wiążemy z KSZ-0033 z przypiętego CSV.
+planów. Syntetyczny symbol otworu celowo wiążemy z O-0514 z przypiętego CSV.
 Przy prawdziwym dodawaniu zastąp wszystkie ID, hash, kliki i źródła danymi
 wybranego planu. Powód decyzji ma uzasadniać dopuszczenie konkretnej orientacji.
 Nie kopiuj źródeł syntetycznych do danych produkcyjnych.
@@ -108,7 +108,7 @@ Północ geograficzna, rzeczywisty pomiar 0° w syntetycznym planie:
 ```sh
 python pipeline/05_add_cave.py --cave t08-demo --image-id 102 --plan-id demo-geographic \
   --scraper-dir "$T08_DEMO/scraper" --jsonl "$T08_DEMO/pig.jsonl" --data-dir "$T08_DEMO/plans" \
-  --image-sha256 "$T08_IMAGE_SHA" --gps-kataster-object-id KSZ-0033 \
+  --image-sha256 "$T08_IMAGE_SHA" --gps-kataster-object-id O-0514 \
   --entrance-x 2.25 --entrance-y 3.5 --entrance-source 'Syntetyczny symbol otworu mono' \
   --pixels-per-meter 2 --scale-source 'Syntetyczna podziałka: 2 px na 1 m' \
   --north-reference geographic --north-angle 0 --north-source 'Syntetyczna legenda: geograficzna; pomiar pionowej strzałki' \
@@ -120,7 +120,7 @@ Północ magnetyczna, udokumentowana deklinacja ujemna:
 ```sh
 python pipeline/05_add_cave.py --cave t08-demo --image-id 102 --plan-id demo-magnetic \
   --scraper-dir "$T08_DEMO/scraper" --jsonl "$T08_DEMO/pig.jsonl" --data-dir "$T08_DEMO/plans" \
-  --image-sha256 "$T08_IMAGE_SHA" --gps-kataster-object-id KSZ-0033 \
+  --image-sha256 "$T08_IMAGE_SHA" --gps-kataster-object-id O-0514 \
   --entrance-x 2.25 --entrance-y 3.5 --entrance-source 'Syntetyczny symbol otworu mono' \
   --pixels-per-meter 2 --scale-source 'Syntetyczna podziałka: 2 px na 1 m' \
   --north-reference magnetic --north-angle 12 --north-source 'Syntetyczna legenda: magnetyczna; pomiar strzałki' \
@@ -134,7 +134,7 @@ Udokumentowana północ siatki EPSG:2180:
 ```sh
 python pipeline/05_add_cave.py --cave t08-demo --image-id 102 --plan-id demo-grid \
   --scraper-dir "$T08_DEMO/scraper" --jsonl "$T08_DEMO/pig.jsonl" --data-dir "$T08_DEMO/plans" \
-  --image-sha256 "$T08_IMAGE_SHA" --gps-kataster-object-id KSZ-0033 \
+  --image-sha256 "$T08_IMAGE_SHA" --gps-kataster-object-id O-0514 \
   --entrance-x 2.25 --entrance-y 3.5 --entrance-source 'Syntetyczny symbol otworu mono' \
   --pixels-per-meter 2 --scale-source 'Syntetyczna podziałka: 2 px na 1 m' \
   --north-reference grid --north-angle 17.25 --north-source 'Syntetyczna legenda: siatka EPSG:2180; pomiar strzałki' \
@@ -146,7 +146,7 @@ Nieustalona północ i brak pomiaru strzałki, jawnie przyjęty obrót 17.25°:
 ```sh
 python pipeline/05_add_cave.py --cave t08-demo --image-id 102 --plan-id demo-unknown \
   --scraper-dir "$T08_DEMO/scraper" --jsonl "$T08_DEMO/pig.jsonl" --data-dir "$T08_DEMO/plans" \
-  --image-sha256 "$T08_IMAGE_SHA" --gps-kataster-object-id KSZ-0033 \
+  --image-sha256 "$T08_IMAGE_SHA" --gps-kataster-object-id O-0514 \
   --entrance-x 2.25 --entrance-y 3.5 --entrance-source 'Syntetyczny symbol otworu mono' \
   --pixels-per-meter 2 --scale-source 'Syntetyczna podziałka: 2 px na 1 m' \
   --north-reference unknown --north-skipped --assumed-grid-angle 17.25 \
@@ -160,7 +160,7 @@ obrotu wyniku 17.25°:
 ```sh
 python pipeline/05_add_cave.py --cave t08-demo --image-id 102 --plan-id demo-unknown-zero \
   --scraper-dir "$T08_DEMO/scraper" --jsonl "$T08_DEMO/pig.jsonl" --data-dir "$T08_DEMO/plans" \
-  --image-sha256 "$T08_IMAGE_SHA" --gps-kataster-object-id KSZ-0033 \
+  --image-sha256 "$T08_IMAGE_SHA" --gps-kataster-object-id O-0514 \
   --entrance-x 2.25 --entrance-y 3.5 --entrance-source 'Syntetyczny symbol otworu mono' \
   --pixels-per-meter 2 --scale-source 'Syntetyczna podziałka: 2 px na 1 m' \
   --north-reference unknown --north-angle 0 --north-source 'Syntetyczna pionowa strzałka; nieznany rodzaj' \

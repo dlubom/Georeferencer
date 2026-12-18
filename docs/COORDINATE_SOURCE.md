@@ -1,13 +1,46 @@
 # Współrzędne i historyczny punkt odniesienia
 
-Build korzysta z [data/coordinate-source/source.json](../data/coordinate-source/source.json):
-release **v2.1.3** repozytorium `dlubom/gps-kataster-obiektow-tatr`, artefakt
-`best-measurements.csv`, SHA-256
-`91ab60c62fbfd726da1ccf5788f3c57753153b3103b09e461365af574cd57264`.
-Surowy CSV i opis są wersjonowane jako `best-measurements-v2.1.3.csv`
-i `source-v2.1.3.json`. Hash pobranego pliku jest zgodny z digestem assetu
-[release v2.1.3](https://github.com/dlubom/gps-kataster-obiektow-tatr/releases/tag/v2.1.3).
-Zachowano snapshoty i opisy v1.3.1–v1.3.3 oraz v2.1.2.
+Generator odczytuje wersję KOT, nazwę pliku i sumę SHA-256 z
+[`data/coordinate-source/source.json`](../data/coordinate-source/source.json).
+Pole `snapshot` wskazuje lokalną kopię CSV, której sumę generator sprawdza
+przed obliczeniami. [Katalog źródeł](../data/coordinate-source/) zawiera
+również kopie CSV i opisy wcześniejszych wydań KOT.
+
+## Stałe ID otworów KOT
+
+[Raport wpływu v3.0.0](reports/coordinate-source-v3.0.0-impact.json) i
+[powiązania planów z pomiarami](reports/coordinate-source-v3.0.0-links.csv)
+opisują przejście z v2.1.3. [Tabela KOT](https://github.com/dlubom/gps-kataster-obiektow-tatr/blob/v3.0.0/config/object-id-migration.csv)
+łączy 1034 rekordy Best jeden do jednego. Po zamianie `object_id` wszystkie
+pozostałe pola są identyczne. 815 planów wskazuje 813 otworów. Mylna
+(`001349`), Obłazkowa (`001351`) i Jaskinie Pawlikowskiego (`010935`) nadal
+korzystają z południowego otworu Mylnej (`KSZ-0064` → `O-0545`).
+Generator czyta wyłącznie aktywne `coordinates.gps_kataster_object_id`.
+Pola `provenance.coordinates` wskazują stan z dnia dodania planu.
+
+Zwykłe `coordinate_source.py impact` zakłada wspólne ID i jeden zestaw YAML.
+Tu porównano dwa pełne przebiegi `--all --force` z osobnymi YAML i CSV.
+Połączono plany przez `dir_id` i porównano bez tolerancji parametry,
+treść TFW oraz wyniki odczytu GeoTIFF z manifestów po pełnym QA.
+Niezależny odczyt 815 par GeoTIFF-ów przez GDAL potwierdził zgodność
+geotransformacji, CRS, wymiarów i SHA-256 zdekodowanych pikseli.
+Położenie, skala i obrót każdego planu pozostały takie same.
+
+Każdy z 1403 wyjątków sprawdzono według pary `plan_id` i `rule`.
+Najpierw potwierdzono, że każdy YAML różni się tylko wartością aktywnego ID.
+W danych wejściowych `qa.digest` zmieniono skrót YAML i `measurement.object_id`,
+a w 59 dowodach również `current_object_id`.
+Tak odtworzone podstawy zgadzają się z obliczeniami QA dla nowego katalogu.
+Pozostałe wejścia, w tym agregaty, orientacja, reguły i progi, są identyczne.
+Zachowano uzasadnienia, źródła i warunki zamknięcia.
+
+Dwa skróty w raporcie pozwalają sprawdzić wynik z manifestów i rejestrów.
+Oba używają `qa.digest`. Dla `geometry.sha256` kluczem jest `dir_id`,
+a wartością pola `acceptance` rozszerzone o `parameters` i `tfw_sha256`
+z `outputs["image.tfw"]`. Dla `qa.review_sha256` wejściem jest posortowana
+lista wierszy `[plan_id, rule, stary basis_sha256, nowy basis_sha256]`.
+
+## Poprzednie aktualizacje
 
 [Raport wpływu v2.1.3](reports/coordinate-source-v2.1.3-impact.json) porównuje
 CSV z v2.1.2 na tych samych 814 planach. Zmieniono 23 rekordy Best, z których

@@ -10,6 +10,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline'))
+from coordinate_source import verify
 from gps_kataster_coordinates import load_best_measurements
 from validation import validate_meta
 
@@ -20,7 +21,7 @@ spec.loader.exec_module(generator)
 
 def resolved(plan='001131'):
     meta = yaml.safe_load((ROOT / 'data/caves' / plan / 'meta.yaml').read_text())
-    row = load_best_measurements(ROOT / 'data/coordinate-source/best-measurements-v1.3.1.csv').by_object_id[
+    row = load_best_measurements(verify()).by_object_id[
         meta['coordinates']['gps_kataster_object_id']]
     meta['coordinates'].update(lat=row.lat, lon=row.lon)
     return meta

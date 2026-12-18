@@ -249,7 +249,7 @@ class PlanValidationTest(unittest.TestCase):
         # Poprawny plan pierwszy, błędny drugi: żaden artefakt nie może się zmienić.
         import shutil
         from coordinate_source import verify
-        self.meta['coordinates']['gps_kataster_object_id'] = 'KSZ-0033'
+        self.meta['coordinates']['gps_kataster_object_id'] = 'O-0514'
         self.save()
         second = self.root / 'zzz'
         shutil.copytree(self.cave, second)
@@ -273,7 +273,7 @@ class PlanValidationTest(unittest.TestCase):
         import os
         self.meta['scale']['pixels_per_meter'] = -1
         self.save()
-        self.meta['coordinates']['gps_kataster_object_id'] = 'KSZ-0033'
+        self.meta['coordinates']['gps_kataster_object_id'] = 'O-0514'
         self.save()
         os.utime(self.cave / 'image.tfw', (1, 1))
         registry = self.root / 'registry.json'

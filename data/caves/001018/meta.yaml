@@ -9,7 +9,7 @@ image:
   width: 4732
   height: 3328
 coordinates:
-  gps_kataster_object_id: DZI-0004
+  gps_kataster_object_id: O-0211
   lat: '{{ gps_kataster.objects[gps_kataster_object_id].lat }}'
   lon: '{{ gps_kataster.objects[gps_kataster_object_id].lon }}'
 entrance:
