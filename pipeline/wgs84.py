@@ -48,8 +48,10 @@ def white_index(source):
 def reproject(source, target, accepted):
     bounds, size = target_grid(accepted)
     white = white_index(source)
+    # Oba indeksy planu mono niosą treść, nawet gdy TIFF oznacza jeden jako NoData.
     subprocess.run(['gdalwarp', '-q', '-overwrite', '-t_srs', 'EPSG:4326',
                     '-te', *map(str, bounds), '-ts', *map(str, size),
+                    '-srcnodata', 'None', '-dstnodata', 'None',
                     '-r', 'near', '-wo', f'INIT_DEST={white}', '-co', 'NBITS=1',
                     '-co', 'COMPRESS=CCITTFAX4', str(source), str(target)], check=True)
     info = json.loads(subprocess.check_output(['gdalinfo', '-json', '-checksum', str(target)]))

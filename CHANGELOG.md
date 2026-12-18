@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Dodano osobny ZIP z planami GeoTIFF w WGS84 (EPSG:4326) i własnym manifestem. Dotychczasowy eksport EPSG:2180 zachowuje swój format.
+- Eksport WGS84 zachowuje rysunek także przy błędnym oznaczeniu czerni jako NoData. Pakowanie chroni pliki źródłowe i archiwa przed zapisem przez dowiązania oraz blokuje podmianę samego ZIP-a EPSG:2180 w istniejącej parze.
 
 ## v0.8.0 — Stałe identyfikatory otworów KOT (2026-12-18)
 

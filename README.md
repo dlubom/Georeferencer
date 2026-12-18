@@ -82,6 +82,9 @@ Nowe tagi udostępniają dwa osobne archiwa z tymi samymi nazwami planów.
 - `geotiff-tatry-<tag>.zip` — oryginalne GeoTIFF-y w EPSG:2180 (PL-1992).
 - `geotiff-tatry-<tag>-wgs84.zip` — GeoTIFF-y w EPSG:4326 (WGS84) z własnym manifestem.
 
+Jeśli lokalnie istnieje już paczka `-wgs84.zip`, ponów pakowanie z `--wgs84`
+lub wybierz inną nazwę w `--archive`. Chroni to zgodność obu paczek.
+
 ZIP t11-v2 w EPSG:2180 zawiera czytelne TIFF-y w korzeniu,
 `manifest.json` z pełnym mapowaniem oraz `metadane/{plan_id}/{image.tfw,computed.json}`. Próba bez publikacji:
 

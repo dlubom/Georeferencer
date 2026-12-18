@@ -15,7 +15,7 @@ import zipfile
 from pathlib import Path
 
 from coordinate_source import ROOT, DEFAULT_MANIFEST, read_manifest, sha256
-from geotiff_output import input_hashes, read_json, guard_input_path
+from geotiff_output import input_hashes, input_paths, read_json, guard_input_path
 from qa import create_report, write_reports
 from validation import IMAGE_REGISTRY
 import build_identity
@@ -25,14 +25,40 @@ from wgs84 import export_wgs84
 from release_layout import files_for_release
 
 
-def publish_pair(temporary, archive, geographic_temp, geographic):
-    """Blokada katalogu obejmuje obie podmiany i ewentualne wycofanie."""
+def guard_plan_inputs(data, outputs):
+    """Uwzględnij też dowiązania, których cel może powstać dopiero przy zapisie."""
+    for cave in data.iterdir():
+        if cave.name.startswith(('_', '.')):
+            continue
+        paths = input_paths(cave) if cave.is_dir() else []
+        if cave.is_symlink():
+            paths.append(cave)
+        for path in paths:
+            for output in outputs:
+                guard_input_path(path, output)
+
+
+def check_wgs84_path(archive, wgs84):
+    geographic = archive.with_name(archive.stem + '-wgs84.zip')
+    if geographic.is_symlink():
+        raise ValueError('ZIP WGS84 nie może być dowiązaniem')
+    if not wgs84 and geographic.exists():
+        raise ValueError(f'Istnieje {geographic}. Użyj --wgs84 lub wybierz inną nazwę --archive.')
+    return geographic
+
+
+def publish_archives(temporary, archive, geographic_temp=None):
+    """Oba tryby sprawdzają stan pary pod tą samą blokadą katalogu."""
     import fcntl
 
     directory = os.open(archive.parent, os.O_RDONLY | os.O_DIRECTORY)
     try:
         fcntl.flock(directory, fcntl.LOCK_EX)
-        _replace_pair(temporary, archive, geographic_temp, geographic)
+        geographic = check_wgs84_path(archive, geographic_temp is not None)
+        if geographic_temp is not None:
+            _replace_pair(temporary, archive, geographic_temp, geographic)
+        else:
+            os.replace(temporary, archive)
     finally:
         os.close(directory)
 
@@ -69,12 +95,8 @@ def package_run(data_dir, run_dir, archive, reports_dir, *, mode='tag', qa_kwarg
     # Jedyny odczyt wskazania current. QA i pakowanie otrzymują ten sam katalog.
     run = Path(run_dir).resolve(strict=True)
     data, archive, reports = Path(data_dir).resolve(), Path(archive).resolve(), Path(reports_dir).resolve()
-    geographic = archive.with_name(archive.stem + '-wgs84.zip') if wgs84 else None
-    archives = [archive]
-    if geographic:
-        if geographic.is_symlink():
-            raise ValueError('ZIP WGS84 nie może być dowiązaniem')
-        archives.append(geographic)
+    geographic = check_wgs84_path(archive, wgs84)
+    archives = (archive, geographic) if wgs84 else (archive,)
     for output in (*archives, reports):
         if output == run or run in output.parents or output == data or data in output.parents:
             raise ValueError('ZIP i raporty muszą leżeć poza przebiegiem oraz danymi źródłowymi')
@@ -93,6 +115,7 @@ def package_run(data_dir, run_dir, archive, reports_dir, *, mode='tag', qa_kwarg
     for path in common_paths:
         for output in (*archives, reports):
             guard_input_path(path, output)
+    guard_plan_inputs(data, (*archives, reports))
     guarded = {p: sha256(p) for p in common_paths}
     manifest_bytes = (run / 'manifest.json').read_bytes()
     packaging_code = build_identity.code_version()
@@ -123,7 +146,7 @@ def package_run(data_dir, run_dir, archive, reports_dir, *, mode='tag', qa_kwarg
     descriptor, temporary = tempfile.mkstemp(prefix='.package-', suffix='.zip', dir=archive.parent)
     os.close(descriptor)
     temporary = Path(temporary)
-    geographic_temp = temporary.with_suffix('.wgs84.zip')
+    geographic_temp = temporary.with_suffix('.wgs84.zip') if wgs84 else None
     try:
         with zipfile.ZipFile(temporary, 'w', compression=zipfile.ZIP_DEFLATED) as package:
             for name, source, digest in sorted(members):
@@ -132,7 +155,7 @@ def package_run(data_dir, run_dir, archive, reports_dir, *, mode='tag', qa_kwarg
                     raise ValueError(f'Wynik zmienił się po QA: {name}')
                 package.writestr(name, release_bytes if name == 'manifest.json' else raw)
         release_acceptance.verify_archive(temporary, data, qa_kwargs=options)
-        if geographic:
+        if wgs84:
             export_wgs84(temporary, geographic_temp)
         actual = {str(p.relative_to(run)) for p in run.rglob('*') if not p.is_dir()}
         if actual != set(expected) or any(p.is_symlink() for p in run.rglob('*')):
@@ -143,14 +166,13 @@ def package_run(data_dir, run_dir, archive, reports_dir, *, mode='tag', qa_kwarg
         ids = {p.name for p in data.iterdir() if p.is_dir() and not p.name.startswith(('_', '.'))}
         if ids != {p['plan_id'] for p in report['plans']} or any(sha256(p) != h for p, h in guarded.items()):
             raise ValueError('Źródła katalogu zmieniły się po QA')
-        if geographic:
-            publish_pair(temporary, archive, geographic_temp, geographic)
-        else:
-            os.replace(temporary, archive)
+        guard_plan_inputs(data, archives)
+        publish_archives(temporary, archive, geographic_temp)
         return archive
     finally:
         temporary.unlink(missing_ok=True)
-        geographic_temp.unlink(missing_ok=True)
+        if geographic_temp is not None:
+            geographic_temp.unlink(missing_ok=True)
 
 
 def main():

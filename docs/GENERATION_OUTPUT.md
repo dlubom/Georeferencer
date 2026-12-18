@@ -42,6 +42,9 @@ i sprawdza jego SHA-256. `gdalwarp` przelicza raster na siatkę z północą
 u góry, w stopniach długości i szerokości geograficznej. Rozdzielczość
 wynika ze skali w środku planu. Metoda najbliższego sąsiada zachowuje
 dwukolorową paletę, ale po obrocie mogą zmienić się wymiary i piksele.
+Obie wartości rastra są częścią planu. Eksport ignoruje źródłowy znacznik
+NoData i usuwa go z wyniku, aby zachować rysunek także wtedy, gdy znacznik
+wskazuje indeks czerni.
 Narożniki poza planem otrzymują indeks bieli odczytany ze źródłowego TIFF-a.
 `gdalinfo -checksum` odczytuje raster, sprawdzane są CRS, wymiary i transformacja.
 
@@ -51,8 +54,16 @@ i geometrią WGS84. Metryczne TFW i computed.json pozostają w paczce EPSG:2180.
 Przed publikacją oba archiwa przechodzą kontrolny odczyt. Polecenie
 `scripts/build accept` dotyczy tylko paczki źródłowej t11.
 
-Przy zapisie pary skrypt blokuje katalog docelowy przez `flock` na czas obu
-podmian i ewentualnego wycofania. Generowanie archiwów może działać równolegle.
+Pakowanie sprawdza, czy ścieżki ZIP-ów i raportów nie pokrywają się
+z wejściami planów, w tym z nieistniejącymi celami dowiązań. Raporty QA
+powstają w katalogu tymczasowym i są podmieniane pojedynczo, aby zapis
+przez wcześniejsze dowiązanie nie zmienił zawartości archiwum.
+
+Oba tryby pakowania blokują katalog docelowy przez `flock` na czas kontroli
+i podmiany plików oraz ewentualnego wycofania. Generowanie archiwów może
+działać równolegle. Jeśli istnieje już odpowiadający plik `-wgs84.zip`,
+podmiana samego ZIP-a EPSG:2180 jest odrzucana. Użyj `--wgs84`, aby
+odświeżyć oba archiwa, albo wskaż inną nazwę w `--archive`.
 Przy podmianie istniejącego WGS84 skrypt zachowuje jego poprzednią wersję
 przez dowiązanie twarde w tym samym katalogu. Jeśli podmiana EPSG:2180
 zwróci błąd, skrypt przywraca poprzedni WGS84 lub usuwa nowy, gdy poprzedniego
