@@ -66,17 +66,22 @@ class QaTest(_QaFixture):
         renewed = self.exception(changed, 'orientation.unknown')
         self.assertFalse(self.with_exceptions([renewed])['passed'])
 
+    def set_entrance_id(self, object_id):
+        meta = yaml.safe_load(self.meta_path.read_text())
+        meta['coordinates']['gps_kataster_object_id'] = object_id
+        self.meta_path.write_text(yaml.safe_dump(meta, allow_unicode=True, sort_keys=False))
+
     def test_different_existing_entrance_invalidates_the_exception(self):
         known = self.exception(self.report(), 'orientation.unknown')
         self.assertTrue(self.with_exceptions([known])['passed'])
-        self.meta_path.write_text(self.meta_path.read_text().replace('O-0514', 'O-0571'))
+        self.set_entrance_id('O-0571')
         changed = self.with_exceptions([known])
         self.assertEqual(changed['plans'][0]['input_status'], 'valid')
         self.assertIn('exception.stale', self.rules(changed))
         self.assertFalse(changed['passed'])
 
     def test_old_sector_id_cannot_resolve_against_current_pin(self):
-        self.meta_path.write_text(self.meta_path.read_text().replace('O-0514', 'KSZ-0033'))
+        self.set_entrance_id('KSZ-0033')
         self.assertIn('input.invalid', self.rules(self.report()))
 
     def test_technical_fault_cannot_be_excepted(self):

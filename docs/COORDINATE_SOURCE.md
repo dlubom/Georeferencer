@@ -1,12 +1,10 @@
 # Współrzędne i historyczny punkt odniesienia
 
-Build korzysta z [data/coordinate-source/source.json](../data/coordinate-source/source.json):
-release **v3.0.0** repozytorium `dlubom/gps-kataster-obiektow-tatr`, artefakt
-`best-measurements.csv`, SHA-256
-`0ea5b20ec8a41d3a3fd362fd43af2700bcf09e44b88be92d11dbdb86780b79cf`.
-Pliki `best-measurements-v3.0.0.csv` i `source-v3.0.0.json` zachowują CSV
-i opis [wydania KOT](https://github.com/dlubom/gps-kataster-obiektow-tatr/releases/tag/v3.0.0).
-Poprzednie wersje v1.3.1–v1.3.3 oraz v2.1.2–v2.1.3 pozostają w repozytorium.
+Generator odczytuje wersję KOT, nazwę pliku i sumę SHA-256 z
+[`data/coordinate-source/source.json`](../data/coordinate-source/source.json).
+Pole `snapshot` wskazuje lokalną kopię CSV, której sumę generator sprawdza
+przed obliczeniami. [Katalog źródeł](../data/coordinate-source/) zawiera
+również kopie CSV i opisy wcześniejszych wydań KOT.
 
 ## Stałe ID otworów KOT
 

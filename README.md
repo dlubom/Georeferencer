@@ -37,7 +37,7 @@ Zmiany przekazuj przez PR z wymaganą kontrolą `Kontrola projektu`. Workflow
 buduje cały aktualny katalog z cache, przeprowadza QA i udostępnia artefakty
 oraz raporty. Nie zapisuje commitu bota do `main`.
 
-Każdy plan wskazuje stałe ID otworu `O-xxxx` z [KOT v3.0.0](docs/COORDINATE_SOURCE.md).
+Każdy plan wskazuje stałe ID otworu `O-xxxx` z [KOT](docs/COORDINATE_SOURCE.md).
 Generator pobiera `lat/lon` z przypiętego `best-measurements.csv` dla obiektu
 kategorii `jaskinia_otwor` albo `sztolnia`. Przy korekcie powiązania zmień
 `coordinates.gps_kataster_object_id` i sprawdź [wyjątki QA](docs/QA.md).
@@ -70,9 +70,12 @@ podzbiór do pracy nad wskazanym planem. Dla bezpośredniego Pythona użyj
 
 ### Release
 
-Tag `v*` i ręczne wydanie z istniejącego tagu używają tego samego przypiętego
-środowiska, źródła gps-kataster **v3.0.0** oraz obowiązkowej bramki manifestu,
-aktualności i pełnego QA T09. ZIP t11-v2 zawiera czytelne TIFF-y w korzeniu,
+Wersję KOT, nazwę pliku i jego sumę SHA-256 określa
+[`data/coordinate-source/source.json`](data/coordinate-source/source.json) z wybranego tagu.
+Zarówno przy wysłaniu tagu `v*`, jak i przy ręcznym wydaniu z istniejącego tagu
+workflow używa przypiętego środowiska, sprawdza manifest i aktualność wyników
+oraz przeprowadza pełne QA T09.
+ZIP t11-v2 zawiera czytelne TIFF-y w korzeniu,
 `manifest.json` z pełnym mapowaniem oraz `metadane/{plan_id}/{image.tfw,computed.json}`. Próba bez publikacji:
 
 ```sh
