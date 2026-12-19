@@ -18,7 +18,7 @@ Referencyjne uruchomienie lokalne i CI używa tego samego pinu środowiska:
 ./scripts/build report --run-dir /build/geotiff/current --require-results
 # Próba wydania, bez komunikacji z GitHub:
 ./scripts/build package --mode manual --run-dir /build/geotiff/current \
-  --reports-dir /build/release-qa --archive /build/geotiff-tatry-local.zip
+  --reports-dir /build/release-qa --wgs84 --archive /build/geotiff-tatry-local.zip
 ```
 
 Wrapper montuje checkout readonly w `/workspace`, a ignorowane `build/` w
@@ -28,6 +28,51 @@ wyniki w `build/geotiff`, raporty w `build/qa`. Wymagane są zależności z
 `gdal_translate -a_gt`; odbiór odbywa się w przypiętym środowisku
 `./scripts/check`: GDAL 3.12.4, Linux/amd64. Jawny CSV, jeśli podany, musi
 być zgodny z pinem T02; `--gps-kataster-strict` pozostaje opcją zgodności.
+
+## Osobny eksport WGS84
+
+Opcja `package --wgs84` tworzy drugie archiwum obok wskazanego ZIP-a,
+np. `geotiff-tatry-local-wgs84.zip`. Workflow wydania włącza ją dla tagu
+i ręcznego uruchomienia, o ile CLI wybranego tagu obsługuje tę opcję.
+Ręczne wydanie wymaga zgodnych poleceń `scripts/build generate` i `package`.
+Jeśli taki tag nie obsługuje `--wgs84` (np. v0.8.0), powstaje tylko ZIP EPSG:2180.
+
+Po odbiorze ZIP-a EPSG:2180 skrypt czyta z niego każdy zadeklarowany TIFF
+i sprawdza jego SHA-256. `gdalwarp` przelicza raster na siatkę z północą
+u góry, w stopniach długości i szerokości geograficznej. Rozdzielczość
+wynika ze skali w środku planu. Metoda najbliższego sąsiada zachowuje
+dwukolorową paletę, ale po obrocie mogą zmienić się wymiary i piksele.
+Obie wartości rastra są częścią planu. Eksport ignoruje źródłowy znacznik
+NoData i usuwa go z wyniku, aby zachować rysunek także wtedy, gdy znacznik
+wskazuje indeks czerni.
+Narożniki poza planem otrzymują indeks bieli odczytany ze źródłowego TIFF-a.
+`gdalinfo -checksum` odczytuje raster, sprawdzane są CRS, wymiary i transformacja.
+
+Archiwum zawiera TIFF-y w korzeniu i odrębny `manifest.json` z identyfikatorem
+przebiegu, SHA-256 paczki źródłowej, mapowaniem planów, hashami obu rastrów
+i geometrią WGS84. Metryczne TFW i computed.json pozostają w paczce EPSG:2180.
+Przed publikacją oba archiwa przechodzą kontrolny odczyt. Polecenie
+`scripts/build accept` dotyczy tylko paczki źródłowej t11.
+
+Pakowanie sprawdza, czy ścieżki ZIP-ów i raportów nie pokrywają się
+z wejściami planów, w tym z nieistniejącymi celami dowiązań. Raporty QA
+powstają w katalogu tymczasowym i są podmieniane pojedynczo, aby zapis
+przez wcześniejsze dowiązanie nie zmienił zawartości archiwum.
+
+Oba tryby pakowania blokują katalog docelowy przez `flock` na czas kontroli
+i podmiany plików oraz ewentualnego wycofania. Generowanie archiwów może
+działać równolegle. Jeśli istnieje już odpowiadający plik `-wgs84.zip`,
+podmiana samego ZIP-a EPSG:2180 jest odrzucana. Użyj `--wgs84`, aby
+odświeżyć oba archiwa, albo wskaż inną nazwę w `--archive`.
+Przy podmianie istniejącego WGS84 skrypt zachowuje jego poprzednią wersję
+przez dowiązanie twarde w tym samym katalogu. Jeśli podmiana EPSG:2180
+zwróci błąd, skrypt przywraca poprzedni WGS84 lub usuwa nowy, gdy poprzedniego
+nie było. Po zapisie obu plików błąd usuwania kopii powoduje ostrzeżenie
+ze ścieżką kopii. Każda podmiana jest atomowa osobno. Awaria procesu między podmianami
+może pozostawić niespójną parę. Do sprawdzenia zgodności służy
+`source_archive_sha256` w manifeście WGS84.
+Przed wysłaniem pary na GitHub workflow odrzuca kolizje z plikami wydania
+lub szkicu dla tego samego tagu. Zobacz [procedurę wydania](../ci/README.md).
 
 ## Układ i publikacja
 

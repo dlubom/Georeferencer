@@ -9,6 +9,7 @@ import hashlib
 import importlib.util
 import json
 import math
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -245,6 +246,15 @@ def create_report(data_dir=ROOT / 'data/caves', *, registry_path=IMAGE_REGISTRY,
 def write_reports(report, reports_dir):
     reports_dir = Path(reports_dir)
     reports_dir.mkdir(parents=True, exist_ok=True)
+    # Podmień wpisy katalogu bez zapisu przez istniejące dowiązania do innych plików.
+    with tempfile.TemporaryDirectory(dir=reports_dir) as tmp:
+        staging = Path(tmp)
+        _write_reports(report, staging)
+        for path in sorted(staging.iterdir()):
+            path.replace(reports_dir / path.name)
+
+
+def _write_reports(report, reports_dir):
     write_json(reports_dir / 'qa.json', report)
     fields = ['dir_id', 'inventory_number', 'name', 'origin', 'source_cave_id', 'image_id', 'object_id',
               'input_status', 'output_status', 'link_status', 'north_angle_deg', 'north_reference',

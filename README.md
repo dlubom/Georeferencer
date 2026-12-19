@@ -75,13 +75,23 @@ Wersję KOT, nazwę pliku i jego sumę SHA-256 określa
 Zarówno przy wysłaniu tagu `v*`, jak i przy ręcznym wydaniu z istniejącego tagu
 workflow używa przypiętego środowiska, sprawdza manifest i aktualność wyników
 oraz przeprowadza pełne QA T09.
-ZIP t11-v2 zawiera czytelne TIFF-y w korzeniu,
+Ręczne wydanie wymaga tagu z obsługą `scripts/build generate` i `package`.
+Jeżeli ten tag nie obsługuje jeszcze `--wgs84` (np. v0.8.0), powstaje jeden ZIP EPSG:2180.
+Nowe tagi udostępniają dwa osobne archiwa z tymi samymi nazwami planów.
+
+- `geotiff-tatry-<tag>.zip` — oryginalne GeoTIFF-y w EPSG:2180 (PL-1992).
+- `geotiff-tatry-<tag>-wgs84.zip` — GeoTIFF-y w EPSG:4326 (WGS84) z własnym manifestem.
+
+Jeśli lokalnie istnieje już paczka `-wgs84.zip`, ponów pakowanie z `--wgs84`
+lub wybierz inną nazwę w `--archive`. Chroni to zgodność obu paczek.
+
+ZIP t11-v2 w EPSG:2180 zawiera czytelne TIFF-y w korzeniu,
 `manifest.json` z pełnym mapowaniem oraz `metadane/{plan_id}/{image.tfw,computed.json}`. Próba bez publikacji:
 
 ```sh
 ./scripts/build generate --all
 ./scripts/build package --mode manual --run-dir /build/geotiff/current \
-  --reports-dir /build/release-qa --archive /build/geotiff-tatry-local.zip
+  --reports-dir /build/release-qa --wgs84 --archive /build/geotiff-tatry-local.zip
 ```
 
 [Źródła i historia](docs/COORDINATE_SOURCE.md),

@@ -53,13 +53,13 @@ T01 dodaje osobny aktywny ruleset dla `refs/heads/main`, wymagający tego checka
 ./scripts/build generate --changed
 ./scripts/build report --run-dir /build/geotiff/current --require-results
 ./scripts/build package --mode manual --run-dir /build/geotiff/current \
-  --reports-dir /build/release-qa --archive /build/geotiff-tatry-local.zip
+  --reports-dir /build/release-qa --wgs84 --archive /build/geotiff-tatry-local.zip
 ```
 
 Kontener używa tego samego digestu i locka co testy, bez instalacji apt/pip
 w workflow, bez sieci podczas pracy. Checkout jest readonly; `build/` stanowi
-osobny zapisywalny mount `/build`. Polecenie package tworzy lokalny ZIP,
-nie publikuje wydania. Kontrakt manifestu/cache i obu bramek publikacji opisuje
+osobny zapisywalny mount `/build`. Polecenie `package --wgs84` tworzy lokalnie obie paczki
+bez publikacji wydania. Kontrakt manifestu/cache i obu bramek publikacji opisuje
 [GENERATION_OUTPUT.md](../docs/GENERATION_OUTPUT.md).
 
 Generacja działa dla każdego PR-a i pusha na main, bez filtrów ścieżek,
@@ -75,11 +75,24 @@ sprawdzają dokładnie część uruchamianą na hoście. Oba zestawy są obowią
 a dowody podają osobno ich liczby. Odbiór bieżącej geometrii pozostaje w kontenerze.
 
 
+Ręczne wydanie wymaga obsługi `./scripts/build generate` i `package` w wybranym tagu.
+Brak skryptu (np. w v0.6.2) zatrzymuje workflow przed generacją. Gdy pomoc
+`./scripts/build package --help` nie zawiera opcji `--wgs84` (np. v0.8.0),
+workflow zachowuje pojedynczy ZIP EPSG:2180.
+Błąd odczytu pomocy lub pakowania przerywa wydanie. Kroki nadania uprawnień
+i publikacji korzystają z tej samej listy plików przekazanej przez bramkę.
+
 ZIP z `mkstemp` powstaje w kontenerze root z trybem 0600. Po udanej
-bramce QA/ZIP workflow przyznaje odczyt gotowej paczki użytkownikowi
+bramce QA/ZIP workflow przyznaje odczyt wszystkich wybranych paczek użytkownikowi
 runnera przez `sudo chmod a+r`, przed hostową akcją publikującą. Bajty
 archiwum pozostają niezmienione. Publikująca akcja ma jawne
 `overwrite_files: false`; istniejący asset nie jest zastępowany.
+Workflow kolejkuje wydania tego samego tagu. Przed wysłaniem pary sprawdza
+wszystkie strony listy wydań, w tym szkice. Błąd API lub obecność choćby
+jednego z dwóch docelowych plików zatrzymuje publikację. Po przerwanym
+wysyłaniu sprawdź szkic i obie paczki. Ponowienie generuje nowy `run_id`,
+więc nie można uzupełnić starej pary plikiem z nowego przebiegu.
+
 Regresja w przypiętym kontenerze sprawdza rzeczywisty odczyt drugim UID
 przed i po tym kroku, bez zależności od mapowania UID w Docker Desktop.
 

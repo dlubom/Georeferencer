@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.9.0 — Eksport GeoTIFF w WGS84 (2026-12-19)
+
+- Dodano osobny ZIP z planami GeoTIFF w WGS84 (EPSG:4326) i własnym manifestem. Dotychczasowy eksport EPSG:2180 zachowuje swój format.
+- Eksport WGS84 zachowuje rysunek także przy błędnym oznaczeniu czerni jako NoData. Pakowanie chroni pliki źródłowe i archiwa przed zapisem przez dowiązania oraz blokuje podmianę samego ZIP-a EPSG:2180 w istniejącej parze.
+
 ## v0.8.0 — Stałe identyfikatory otworów KOT (2026-12-18)
 
 - Przypięto [KOT v3.0.0](https://github.com/dlubom/gps-kataster-obiektow-tatr/releases/tag/v3.0.0).
